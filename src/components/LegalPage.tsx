@@ -61,7 +61,7 @@ export function LegalPage({ title, badge, lastUpdated, version, sections }: Lega
           </p>
           <Link
             to="/kontakt"
-            className="px-6 py-2.5 text-sm font-bold text-[#764aa1] border border-[#764aa1] rounded-lg hover:bg-[#764aa1] hover:text-white transition-all"
+            className="px-6 py-2.5 text-sm font-bold text-[#1d3f6e] border border-[#1d3f6e] rounded-lg hover:bg-[#1d3f6e] hover:text-white transition-all"
           >
             Kontakt os
           </Link>

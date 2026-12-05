@@ -3,7 +3,7 @@ import { Send, ArrowLeft, CheckCircle2, AlertCircle } from 'lucide-react'
 import { PageHeading, SectionBadge } from '@/components/shared/page-primitives'
 import { craftsmenFormCopy } from '@/data/craftsmen'
 import { contact } from '@/data/content'
-import { track } from '@/lib/analytics'
+import { getAttribution, track, trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 type Step = 1 | 2
@@ -77,28 +77,56 @@ export function CraftsmenForm() {
     setStep(2)
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     if (!state.name || !state.company || !state.phone || !state.email) return
 
     setStatus('submitting')
     track('crafts_form_submit')
 
+    // 1) Try server-side delivery (/api/lead). 2) If that is not configured,
+    // fall back to the visitor's mail client like before.
     try {
-      const url = buildMailto(state)
-      window.location.href = url
-      // We cannot observe whether the user's mail client actually sent the
-      // message (no backend endpoint exists in this project — see project
-      // README for the safest available contact mechanism). We optimistically
-      // show success once the mailto link has been triggered.
-      window.setTimeout(() => {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: 'craftsmen_landing',
+          services: state.needs,
+          companyType: state.trade,
+          companySize: state.employees,
+          name: state.name,
+          company: state.company,
+          phone: state.phone,
+          email: state.email,
+          message: state.note,
+          page: window.location.pathname,
+          attribution: getAttribution(),
+        }),
+      })
+      const isJson = (res.headers.get('content-type') ?? '').includes('application/json')
+      const data = isJson ? ((await res.json()) as { ok?: boolean; error?: string }) : { error: 'not_configured' }
+      if (res.ok && data.ok) {
         setStatus('success')
         track('crafts_form_success')
-      }, 600)
+        trackEvent('FormComplete', { form: 'craftsmen', method: 'api' }, 'craftsmen')
+        trackEvent('Lead', { content_name: 'craftsmen' }, 'craftsmen')
+        return
+      }
+      if (data.error !== 'not_configured') throw new Error(data.error)
     } catch {
       setStatus('error')
       track('crafts_form_error')
+      return
     }
+
+    // mailto fallback – we cannot observe whether the mail is sent, so no Lead event.
+    window.location.href = buildMailto(state)
+    window.setTimeout(() => {
+      setStatus('success')
+      track('crafts_form_success')
+      trackEvent('FormComplete', { form: 'craftsmen', method: 'mailto' }, 'craftsmen')
+    }, 600)
   }
 
   if (status === 'success') {
@@ -199,7 +227,7 @@ export function CraftsmenForm() {
                     type="checkbox"
                     checked={state.needs.includes(option)}
                     onChange={() => toggleNeed(option)}
-                    className="size-4 accent-[#764aa1]"
+                    className="size-4 accent-[#1d3f6e]"
                   />
                   {option}
                 </label>

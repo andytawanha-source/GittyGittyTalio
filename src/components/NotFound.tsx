@@ -8,7 +8,7 @@ export function NotFound() {
     <main className="min-h-screen flex flex-col items-center justify-center px-6 lg:px-8 relative overflow-hidden bg-[#f7f9fb]">
       {/* Decorative radial glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[140%] opacity-10 pointer-events-none select-none">
-        <div className="w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#764aa1]/40 via-transparent to-transparent" />
+        <div className="w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#1d3f6e]/40 via-transparent to-transparent" />
       </div>
 
       <div className="relative z-10 max-w-4xl w-full flex flex-col md:flex-row items-center gap-16 md:gap-24">
@@ -19,7 +19,7 @@ export function NotFound() {
             </h1>
 
             <div className="absolute inset-0 flex flex-col justify-center">
-              <div className="h-px w-24 bg-[#764aa1] mb-8 opacity-60" />
+              <div className="h-px w-24 bg-[#1d3f6e] mb-8 opacity-60" />
               <PageHeading as="h2" className="mb-6 text-4xl md:text-6xl">
                 {notFound.heading}
               </PageHeading>
@@ -40,22 +40,22 @@ export function NotFound() {
             <div className="flex flex-row flex-wrap items-center gap-x-10 gap-y-4">
               <Link
                 to="/services"
-                className="group flex items-center gap-2 text-[#001430] font-semibold hover:text-[#764aa1] transition-colors duration-300"
+                className="group flex items-center gap-2 text-[#001430] font-semibold hover:text-[#1d3f6e] transition-colors duration-300"
               >
-                <span className="border-b-2 border-transparent group-hover:border-[#764aa1] transition-all">
+                <span className="border-b-2 border-transparent group-hover:border-[#1d3f6e] transition-all">
                   {notFound.viewServices}
                 </span>
-                <ArrowRight className="size-4 text-[#764aa1] group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="size-4 text-[#1d3f6e] group-hover:translate-x-1 transition-transform" />
               </Link>
 
               <Link
                 to="/kontakt"
-                className="group flex items-center gap-2 text-[#001430] font-semibold hover:text-[#764aa1] transition-colors duration-300"
+                className="group flex items-center gap-2 text-[#001430] font-semibold hover:text-[#1d3f6e] transition-colors duration-300"
               >
-                <span className="border-b-2 border-transparent group-hover:border-[#764aa1] transition-all">
+                <span className="border-b-2 border-transparent group-hover:border-[#1d3f6e] transition-all">
                   {notFound.contactUs}
                 </span>
-                <AtSign className="size-4 text-[#764aa1] group-hover:translate-x-1 transition-transform" />
+                <AtSign className="size-4 text-[#1d3f6e] group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </div>
@@ -64,7 +64,7 @@ export function NotFound() {
         {/* Right — decorative visual */}
         <div className="hidden md:block flex-1 order-1 md:order-2">
           <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden shadow-2xl shadow-[#001430]/5">
-            <div className="w-full h-full bg-gradient-to-br from-[#001430]/10 to-[#764aa1]/10 flex items-center justify-center">
+            <div className="w-full h-full bg-gradient-to-br from-[#001430]/10 to-[#1d3f6e]/10 flex items-center justify-center">
               <span className="font-heading text-[#001430]/20 text-9xl font-black select-none">
                 ?
               </span>

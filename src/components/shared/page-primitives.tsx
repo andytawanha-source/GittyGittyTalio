@@ -16,10 +16,11 @@ export function SectionBadge({ children, className }: { children: ReactNode; cla
   return (
     <span
       className={cn(
-        'inline-block rounded-full bg-brand-accent-soft px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-accent-dark',
+        'inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-copy',
         className,
       )}
     >
+      <span aria-hidden="true" className="h-px w-6 bg-current opacity-60" />
       {children}
     </span>
   )

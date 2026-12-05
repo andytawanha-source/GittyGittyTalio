@@ -24,7 +24,7 @@ export function Services() {
               className="bg-white p-10 rounded-2xl shadow-sm border border-[#e0e3e5]/60 flex flex-col justify-between"
             >
               <div>
-                <ServiceIcon name={service.iconName} className="text-[#764aa1] size-9 mb-6" />
+                <ServiceIcon name={service.iconName} className="text-[#1d3f6e] size-9 mb-6" />
                 <PageHeading as="h2" className="mb-4 text-2xl font-bold">
                   {service.title}
                 </PageHeading>
@@ -33,7 +33,7 @@ export function Services() {
               <div className="mt-8">
                 <Link
                   to={`/services/${service.slug}`}
-                  className="text-[#764aa1] font-bold inline-flex items-center gap-2 group text-sm"
+                  className="text-[#1d3f6e] font-bold inline-flex items-center gap-2 group text-sm"
                 >
                   {servicesTeaser.readMoreLabel}
                   <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />

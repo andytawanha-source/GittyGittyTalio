@@ -1,3 +1,4 @@
+import { bookingPath } from '@/data/content'
 import { Navigate, Link, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { ServiceIcon } from '@/lib/icons'
@@ -18,13 +19,13 @@ export function ServiceDetail() {
       <div className="max-w-3xl mx-auto">
         <Link
           to="/services"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#764aa1] mb-10 hover:underline"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#1d3f6e] mb-10 hover:underline"
         >
           <ArrowLeft className="size-4" />
           Alle services
         </Link>
 
-        <ServiceIcon name={service.iconName} className="text-[#764aa1] size-12 mb-8" />
+        <ServiceIcon name={service.iconName} className="text-[#1d3f6e] size-12 mb-8" />
         <SectionBadge className="mb-6">{service.eyebrow}</SectionBadge>
         <PageHeading className="mb-8 text-4xl leading-[1.1] md:text-5xl">
           {service.heading}
@@ -45,7 +46,7 @@ export function ServiceDetail() {
                 key={i}
                 className="bg-white rounded-xl p-6 border border-[#e0e3e5]/60 shadow-sm"
               >
-                <p className="font-heading font-extrabold text-[#764aa1] text-lg mb-1">
+                <p className="font-heading font-extrabold text-[#1d3f6e] text-lg mb-1">
                   {stat.title}
                 </p>
                 {stat.body && <p className="text-sm text-[#43474f]">{stat.body}</p>}
@@ -73,7 +74,7 @@ export function ServiceDetail() {
             <div className="flex flex-col gap-8">
               {service.process.map((step, i) => (
                 <div key={i} className="flex gap-6">
-                  <span className="font-heading text-2xl font-extrabold text-[#764aa1] shrink-0">
+                  <span className="font-heading text-2xl font-extrabold text-[#1d3f6e] shrink-0">
                     {step.number}
                   </span>
                   <div>
@@ -98,8 +99,8 @@ export function ServiceDetail() {
             </div>
           )}
           <div className="flex flex-wrap gap-4">
-            <Link to="/kontakt" className={ctaButtonClasses.primary}>
-              {service.ctaPrimaryLabel ?? `Kontakt os om ${service.title.toLowerCase()}`}
+            <Link to={bookingPath} className={ctaButtonClasses.primary}>
+              {service.ctaPrimaryLabel ?? `Book gratis samtale om ${service.title.toLowerCase()}`}
             </Link>
             {service.ctaSecondaryLabel && (
               <Link to="/services" className={ctaButtonClasses.secondary}>

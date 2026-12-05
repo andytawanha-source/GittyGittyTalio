@@ -1,8 +1,21 @@
 import { Link } from 'react-router-dom'
+import { Mail, MapPin, Phone } from 'lucide-react'
 import { socialPlatformIcon, socialPlatformLabel } from '@/lib/icons'
-import { footer as footerCopy, socialLinks, contact } from '@/data/content'
+import { footer as footerCopy, socialLinks, contact, phoneHref, bookingPath } from '@/data/content'
+import { services } from '@/data/services'
+
+const headingClass = 'mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-white/50'
+const linkClass = 'text-sm text-white/75 transition-colors hover:text-white'
 
 export function Footer() {
+  const nav = [
+    { label: footerCopy.home, to: '/' },
+    { label: footerCopy.services, to: '/services' },
+    { label: 'Om os', to: '/om-os' },
+    { label: footerCopy.blog, to: '/blog' },
+    { label: footerCopy.contact, to: '/kontakt' },
+    { label: 'Book gratis samtale', to: bookingPath },
+  ]
   const legal = [
     { label: footerCopy.privacy, to: '/privatlivspolitik' },
     { label: footerCopy.terms, to: '/handelsbetingelser' },
@@ -10,91 +23,13 @@ export function Footer() {
   ]
 
   return (
-    <footer className="bg-[#001430] text-[#f7f9fb] pt-20 pb-10">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
-        {/* Brand */}
-        <div className="md:col-span-1">
-          <div className="mb-6">
-            <img src="/logo.svg" alt="Talio" className="h-10 w-auto brightness-0 invert" />
-          </div>
-          <p className="text-[#f7f9fb]/50 text-sm leading-relaxed">{footerCopy.tagline}</p>
-        </div>
-
-        {/* Quick links */}
-        <div>
-          <h4 className="text-xs uppercase tracking-widest text-white font-bold mb-6">
-            {footerCopy.quickLinks}
-          </h4>
-          <ul className="space-y-4">
-            <li>
-              <Link
-                to="/"
-                className="text-[#f7f9fb]/50 hover:text-[#764aa1] transition-all duration-300 inline-block hover:translate-x-1 text-sm"
-              >
-                {footerCopy.home}
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/services"
-                className="text-[#f7f9fb]/50 hover:text-[#764aa1] transition-all duration-300 inline-block hover:translate-x-1 text-sm"
-              >
-                {footerCopy.services}
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/om-os"
-                className="text-[#f7f9fb]/50 hover:text-[#764aa1] transition-all duration-300 inline-block hover:translate-x-1 text-sm"
-              >
-                {footerCopy.about}
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/blog"
-                className="text-[#f7f9fb]/50 hover:text-[#764aa1] transition-all duration-300 inline-block hover:translate-x-1 text-sm"
-              >
-                {footerCopy.blog}
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/kontakt"
-                className="text-[#f7f9fb]/50 hover:text-[#764aa1] transition-all duration-300 inline-block hover:translate-x-1 text-sm"
-              >
-                {footerCopy.contact}
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* Legal */}
-        <div>
-          <h4 className="text-xs uppercase tracking-widest text-white font-bold mb-6">
-            {footerCopy.legal}
-          </h4>
-          <ul className="space-y-4">
-            {legal.map(({ label, to }) => (
-              <li key={label}>
-                <Link
-                  to={to}
-                  className="text-[#f7f9fb]/50 hover:text-[#764aa1] transition-all duration-300 inline-block hover:translate-x-1 text-sm"
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Social */}
-        {socialLinks.length > 0 && (
-          <div>
-            <h4 className="text-xs uppercase tracking-widest text-white font-bold mb-6">
-              {footerCopy.followUs}
-            </h4>
-            <ul className="space-y-4">
+    <footer className="border-t border-white/10 bg-brand-navy pt-16 text-white lg:pt-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="lg:col-span-4">
+          <img src="/logo.svg" alt="Talio" width={120} height={40} className="h-10 w-auto brightness-0 invert" />
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">{footerCopy.tagline}</p>
+          {socialLinks.length > 0 && (
+            <ul className="mt-6 flex gap-2">
               {socialLinks.map((link) => {
                 const Icon = socialPlatformIcon(link.platform)
                 return (
@@ -103,22 +38,80 @@ export function Footer() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#f7f9fb]/50 hover:text-[#764aa1] transition-all duration-300 inline-flex items-center gap-2.5 hover:translate-x-1 text-sm"
+                      aria-label={socialPlatformLabel(link.platform)}
+                      className="flex size-9 items-center justify-center rounded-md border border-white/15 text-white/75 transition-colors hover:border-white/40 hover:text-white"
                     >
-                      <Icon className="size-4 shrink-0" />
-                      {socialPlatformLabel(link.platform)}
+                      <Icon className="size-4" />
                     </a>
                   </li>
                 )
               })}
             </ul>
-          </div>
-        )}
+          )}
+        </div>
+
+        <nav aria-label="Navigation" className="lg:col-span-2">
+          <h2 className={headingClass}>Navigation</h2>
+          <ul className="space-y-3">
+            {nav.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className={linkClass}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Services" className="lg:col-span-3">
+          <h2 className={headingClass}>Services</h2>
+          <ul className="space-y-3">
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link to={`/services/${s.slug}`} className={linkClass}>
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="lg:col-span-3">
+          <h2 className={headingClass}>Kontakt</h2>
+          <ul className="space-y-3 text-sm text-white/75">
+            <li>
+              <a href={phoneHref} className="flex items-center gap-2.5 hover:text-white">
+                <Phone className="size-4 shrink-0" aria-hidden="true" />
+                {contact.phone}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${contact.email}`} className="flex items-center gap-2.5 hover:text-white">
+                <Mail className="size-4 shrink-0" aria-hidden="true" />
+                {contact.email}
+              </a>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              {contact.address}
+            </li>
+          </ul>
+        </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 mt-20 pt-8 border-t border-white/5 text-center">
-        <p className="text-white text-xs uppercase tracking-[0.2em]">{footerCopy.copyright}</p>
-        {contact.cvr && <p className="text-white text-xs mt-2 tracking-wide">CVR: {contact.cvr}</p>}
+      <div className="mx-auto mt-14 flex max-w-7xl flex-col gap-4 border-t border-white/10 px-5 py-6 text-xs text-white/50 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+        <p>
+          © {new Date().getFullYear()} {contact.legalName} · Alle rettigheder forbeholdes · CVR: {contact.cvr}
+        </p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {legal.map((l) => (
+            <li key={l.to}>
+              <Link to={l.to} className="hover:text-white">
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   )

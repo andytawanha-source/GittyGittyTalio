@@ -16,7 +16,7 @@ export function Team() {
       <div className="max-w-3xl mx-auto">
         <Link
           to="/om-os"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#764aa1] mb-10 hover:underline"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#1d3f6e] mb-10 hover:underline"
         >
           <ArrowLeft className="size-4" />
           Om os
@@ -30,11 +30,11 @@ export function Team() {
           />
           <div>
             <PageHeading className="mb-2 text-4xl md:text-5xl">{member.name}</PageHeading>
-            <p className="text-lg font-semibold text-[#764aa1] mb-4">{member.role}</p>
+            <p className="text-lg font-semibold text-[#1d3f6e] mb-4">{member.role}</p>
             <div className="flex flex-col gap-2 text-sm text-[#43474f]">
               <a
                 href={`mailto:${member.email}`}
-                className="inline-flex items-center gap-2 hover:text-[#764aa1] transition-colors"
+                className="inline-flex items-center gap-2 hover:text-[#1d3f6e] transition-colors"
               >
                 <Mail className="size-4" />
                 {member.email}
@@ -43,7 +43,7 @@ export function Team() {
                 href={member.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#764aa1] transition-colors"
+                className="inline-flex items-center gap-2 hover:text-[#1d3f6e] transition-colors"
               >
                 <Linkedin className="size-4" />
                 LinkedIn
@@ -63,8 +63,8 @@ export function Team() {
           </div>
         )}
 
-        <blockquote className="border-l-4 border-[#764aa1] pl-6 py-2 mb-10">
-          <Quote className="text-[#764aa1] size-8 mb-3" strokeWidth={1.5} />
+        <blockquote className="border-l-4 border-[#1d3f6e] pl-6 py-2 mb-10">
+          <Quote className="text-[#1d3f6e] size-8 mb-3" strokeWidth={1.5} />
           <p className="text-xl italic text-[#001430] leading-relaxed">{member.quote}</p>
         </blockquote>
 

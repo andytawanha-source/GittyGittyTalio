@@ -1,213 +1,263 @@
-import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { ChevronDown, Menu, X, ArrowRight, Phone, Mail, MapPin } from 'lucide-react'
 import { ServiceIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { nav as navCopy } from '@/data/content'
+import { nav as navCopy, topBar, contact, phoneHref, bookingPath } from '@/data/content'
 import { services } from '@/data/services'
+import { trackEvent } from '@/lib/analytics'
+
+const linkBase = 'text-sm font-medium transition-colors duration-200'
+
+function navLinkClass({ isActive }: { isActive: boolean }) {
+  return cn(
+    linkBase,
+    'relative py-1',
+    isActive
+      ? 'text-brand-ink after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:bg-brand-ink'
+      : 'text-brand-ink/65 hover:text-brand-ink',
+  )
+}
+
+function BookingButton({ className, placement, short }: { className?: string; placement: string; short?: boolean }) {
+  return (
+    <Link
+      to={bookingPath}
+      onClick={() => trackEvent('CTAClick', { placement })}
+      className={cn(
+        'inline-flex items-center justify-center gap-2 rounded-md bg-brand-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy',
+        className,
+      )}
+    >
+      {short ? 'Book samtale' : navCopy.cta}
+      <ArrowRight className="size-4" aria-hidden="true" />
+    </Link>
+  )
+}
 
 export function Navbar() {
   const location = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [servicesOpen, setServicesOpen] = useState(false)
+  const servicesRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     setMobileOpen(false)
+    setServicesOpen(false)
   }, [location.pathname])
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16)
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const linkClass = (path: string) =>
-    cn(
-      'text-sm font-semibold transition-colors duration-200 pb-0.5',
-      location.pathname === path
-        ? 'text-[#764aa1] border-b-2 border-[#764aa1]'
-        : 'text-[#001430]/60 hover:text-[#764aa1]',
-    )
+  // Close dropdown on outside click / Escape.
+  useEffect(() => {
+    if (!servicesOpen) return
+    const onDown = (e: MouseEvent) => {
+      if (!servicesRef.current?.contains(e.target as Node)) setServicesOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setServicesOpen(false)
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [servicesOpen])
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [mobileOpen])
+
+  const servicesActive = location.pathname.startsWith('/services')
+  const onPhoneClick = (placement: string) => trackEvent('PhoneClick', { placement })
 
   return (
     <>
+      {/* Info bar */}
+      <div className="hidden bg-brand-navy text-[13px] text-white/80 md:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-2 lg:px-8">
+          <p className="flex items-center gap-2">
+            <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+            {topBar.message}
+          </p>
+          <div className="flex items-center gap-6">
+            <a href={`mailto:${contact.email}`} className="flex items-center gap-2 hover:text-white">
+              <Mail className="size-3.5" aria-hidden="true" />
+              {contact.email}
+            </a>
+            <a href={phoneHref} onClick={() => onPhoneClick('topbar')} className="flex items-center gap-2 hover:text-white">
+              <Phone className="size-3.5" aria-hidden="true" />
+              {contact.phone}
+            </a>
+            <span className="hidden items-center gap-2 lg:flex">
+              <MapPin className="size-3.5" aria-hidden="true" />
+              {topBar.location}
+            </span>
+          </div>
+        </div>
+      </div>
+
       <header
         className={cn(
-          'sticky top-0 z-50 w-full transition-all duration-300 backdrop-blur-xl',
-          scrolled ? 'bg-[#f7f9fb]/95 shadow-sm' : 'bg-[#f7f9fb]/70',
+          'sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur transition-shadow duration-300',
+          scrolled ? 'border-brand-border shadow-[0_1px_12px_rgba(11,31,58,0.06)]' : 'border-transparent',
         )}
       >
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-          {/* Logo */}
-          <Link to="/" className="flex items-center">
-            <img src="/logo.svg" alt="Talio" className="h-10 w-auto" />
+        <nav aria-label="Hovedmenu" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 lg:h-[72px] lg:px-8">
+          <Link to="/" className="flex shrink-0 items-center" aria-label="Talio – til forsiden">
+            <img src="/logo.svg" alt="Talio" width={120} height={40} className="h-9 w-auto lg:h-10" />
           </Link>
 
-          {/* Nav links — desktop */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link to="/" className={linkClass('/')}>
+          {/* Desktop links */}
+          <div className="hidden items-center gap-7 lg:flex">
+            <NavLink to="/" end className={navLinkClass}>
               {navCopy.home}
-            </Link>
+            </NavLink>
 
-            {/* Services — link + hover dropdown */}
-            <div className="relative group h-16 flex items-center">
-              <Link
-                to="/services"
-                className="flex items-center gap-1 text-sm font-semibold text-[#001430]/60 hover:text-[#764aa1] transition-colors duration-200"
+            <div ref={servicesRef} className="relative" onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>
+              <button
+                type="button"
+                aria-expanded={servicesOpen}
+                aria-controls="services-menu"
+                onClick={() => setServicesOpen((v) => !v)}
+                className={cn(
+                  linkBase,
+                  'flex items-center gap-1 py-1',
+                  servicesActive ? 'text-brand-ink' : 'text-brand-ink/65 hover:text-brand-ink',
+                )}
               >
                 {navCopy.services}
-                <ChevronDown className="size-3.5 transition-transform duration-200 group-hover:rotate-180" />
-              </Link>
+                <ChevronDown className={cn('size-3.5 transition-transform', servicesOpen && 'rotate-180')} aria-hidden="true" />
+              </button>
 
-              <div className="absolute top-full left-1/2 -translate-x-1/2 w-80 invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 pointer-events-none group-hover:pointer-events-auto">
-                <div className="bg-white rounded-xl shadow-2xl border border-[#001430]/5 p-4 flex flex-col gap-1">
-                  <div className="px-3 py-2 mb-1">
-                    <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-[#001430]/40">
-                      Services
-                    </h3>
-                    <p className="text-[10px] text-[#43474f]/60 mt-0.5">
-                      Professionelle løsninger til din virksomhed
-                    </p>
-                  </div>
-
-                  {services.map((s, i) => (
-                    <Link
-                      key={s.slug}
-                      to={`/services/${s.slug}`}
-                      className={cn(
-                        'flex items-center gap-4 p-3 rounded-lg transition-all duration-150 hover:translate-x-1 group/item',
-                        i === 0
-                          ? 'bg-[#764aa1]/10 text-[#764aa1]'
-                          : 'text-[#43474f] hover:text-[#001430] hover:bg-[#f2f4f6]',
-                      )}
-                    >
-                      <div
-                        className={cn(
-                          'w-10 h-10 rounded-lg flex items-center justify-center shrink-0',
-                          i === 0 ? 'bg-white shadow-sm' : 'bg-[#eceef0]',
-                        )}
-                      >
-                        <ServiceIcon name={s.iconName} className="size-4" />
-                      </div>
-                      <div>
-                        <div className="font-heading text-sm font-bold">{s.title}</div>
-                      </div>
-                    </Link>
-                  ))}
-
-                  <hr className="my-2 border-[#001430]/5" />
-
+              <div
+                id="services-menu"
+                className={cn(
+                  'absolute left-1/2 top-full w-[22rem] -translate-x-1/2 pt-4 transition-all duration-150',
+                  servicesOpen ? 'visible opacity-100' : 'invisible -translate-y-1 opacity-0',
+                )}
+              >
+                <div className="rounded-xl border border-brand-border bg-white p-3 shadow-[0_24px_48px_-12px_rgba(11,31,58,0.18)]">
+                  <p className="px-3 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-copy/70">
+                    Services
+                  </p>
+                  <ul>
+                    {services.map((s) => (
+                      <li key={s.slug}>
+                        <Link
+                          to={`/services/${s.slug}`}
+                          className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-brand-ink transition-colors hover:bg-brand-surface"
+                        >
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-brand-border bg-white text-brand-ink">
+                            <ServiceIcon name={s.iconName} className="size-4" />
+                          </span>
+                          {s.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                   <Link
                     to="/services"
-                    className="font-heading flex items-center justify-center gap-2 py-2 text-xs font-bold text-[#764aa1] hover:underline"
+                    className="mt-1 flex items-center justify-center gap-2 border-t border-brand-border pt-3 pb-1 text-xs font-semibold text-brand-ink hover:underline"
                   >
                     Se alle services
-                    <ArrowRight className="size-3.5" />
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
             </div>
 
-            <Link to="/om-os" className={linkClass('/om-os')}>
+            <NavLink to="/om-os" className={navLinkClass}>
               {navCopy.about}
-            </Link>
-
-            <Link to="/blog" className={linkClass('/blog')}>
+            </NavLink>
+            <NavLink to="/blog" className={navLinkClass}>
               {navCopy.blog}
-            </Link>
-
-            <Link to="/kontakt" className={linkClass('/kontakt')}>
+            </NavLink>
+            <NavLink to="/kontakt" className={navLinkClass}>
               {navCopy.contact}
-            </Link>
+            </NavLink>
           </div>
 
-          {/* Right side — desktop */}
-          <div className="hidden md:flex items-center gap-3">
-            <Link to="/kontakt">
-              <Button className="bg-[#001430] text-white hover:bg-[#001430]/90 rounded-lg px-5 h-9 text-sm font-semibold">
-                {navCopy.cta}
-              </Button>
-            </Link>
+          <div className="hidden items-center gap-5 lg:flex">
+            <a
+              href={phoneHref}
+              onClick={() => onPhoneClick('header')}
+              className="flex items-center gap-2 text-sm font-medium text-brand-ink hover:underline"
+            >
+              <Phone className="size-4" aria-hidden="true" />
+              {contact.phone}
+            </a>
+            <BookingButton placement="header" />
           </div>
 
-          {/* Hamburger — mobile only */}
-          <button
-            className="md:hidden p-2 rounded-lg text-[#001430] hover:bg-[#001430]/5 transition-colors"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
-          </button>
+          {/* Mobile: compact CTA + menu toggle */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <BookingButton short placement="header_mobile" className="whitespace-nowrap px-3 py-2 text-[13px] max-[339px]:hidden" />
+            <button
+              type="button"
+              className="rounded-md p-2 text-brand-ink hover:bg-brand-surface"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label={mobileOpen ? 'Luk menu' : 'Åbn menu'}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+            >
+              {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+            </button>
+          </div>
         </nav>
       </header>
 
-      {/* Mobile menu overlay */}
+      {/* Mobile menu */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 md:hidden">
-          <div
-            className="absolute inset-0 bg-[#001430]/20 backdrop-blur-sm"
-            onClick={() => setMobileOpen(false)}
-          />
-
-          <div className="absolute top-0 left-0 right-0 bg-[#f7f9fb] shadow-2xl pt-20 pb-8 px-6 flex flex-col gap-1">
-            <Link
-              to="/"
-              className="font-heading flex items-center py-3 px-3 rounded-lg text-[#001430] font-semibold hover:bg-[#001430]/5 transition-colors"
-            >
+        <div id="mobile-menu" className="fixed inset-0 top-16 z-40 overflow-y-auto bg-white lg:hidden">
+          <div className="flex flex-col gap-1 px-5 pb-10 pt-4">
+            <Link to="/" className="rounded-lg px-3 py-3 font-heading font-semibold text-brand-ink hover:bg-brand-surface">
               {navCopy.home}
             </Link>
-
-            <div>
-              <Link
-                to="/services"
-                className="font-heading flex items-center py-3 px-3 rounded-lg text-[#001430] font-semibold hover:bg-[#001430]/5 transition-colors"
-              >
-                {navCopy.services}
-              </Link>
-              <div className="pl-4 mt-1 flex flex-col gap-1">
-                {services.map((s) => (
-                  <Link
-                    key={s.slug}
-                    to={`/services/${s.slug}`}
-                    className="flex items-center gap-3 py-2 px-3 rounded-lg text-sm text-[#001430]/70 hover:bg-[#001430]/5 hover:text-[#764aa1] transition-colors"
-                  >
-                    <ServiceIcon name={s.iconName} className="size-4 text-[#764aa1]" />
-                    {s.title}
-                  </Link>
-                ))}
-              </div>
+            <Link to="/services" className="rounded-lg px-3 py-3 font-heading font-semibold text-brand-ink hover:bg-brand-surface">
+              {navCopy.services}
+            </Link>
+            <div className="mb-1 grid grid-cols-1 gap-0.5 pl-3">
+              {services.map((s) => (
+                <Link
+                  key={s.slug}
+                  to={`/services/${s.slug}`}
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-brand-ink/80 hover:bg-brand-surface"
+                >
+                  <ServiceIcon name={s.iconName} className="size-4 text-brand-ink" />
+                  {s.title}
+                </Link>
+              ))}
             </div>
-
-            <Link
-              to="/om-os"
-              className="font-heading flex items-center py-3 px-3 rounded-lg text-[#001430] font-semibold hover:bg-[#001430]/5 transition-colors"
-            >
+            <Link to="/om-os" className="rounded-lg px-3 py-3 font-heading font-semibold text-brand-ink hover:bg-brand-surface">
               {navCopy.about}
             </Link>
-
-            <Link
-              to="/blog"
-              className="font-heading flex items-center py-3 px-3 rounded-lg text-[#001430] font-semibold hover:bg-[#001430]/5 transition-colors"
-            >
+            <Link to="/blog" className="rounded-lg px-3 py-3 font-heading font-semibold text-brand-ink hover:bg-brand-surface">
               {navCopy.blog}
             </Link>
-
-            <Link
-              to="/kontakt"
-              className="font-heading flex items-center py-3 px-3 rounded-lg text-[#001430] font-semibold hover:bg-[#001430]/5 transition-colors"
-            >
+            <Link to="/kontakt" className="rounded-lg px-3 py-3 font-heading font-semibold text-brand-ink hover:bg-brand-surface">
               {navCopy.contact}
             </Link>
 
-            <hr className="my-3 border-[#001430]/10" />
-
-            <div className="px-3">
-              <Link to="/kontakt">
-                <Button className="bg-[#001430] text-white hover:bg-[#001430]/90 rounded-lg px-5 h-9 text-sm font-semibold w-full">
-                  {navCopy.cta}
-                </Button>
-              </Link>
+            <div className="mt-4 flex flex-col gap-3 border-t border-brand-border pt-5">
+              <BookingButton placement="mobile_menu" className="w-full py-3.5 text-base" />
+              <a
+                href={phoneHref}
+                onClick={() => onPhoneClick('mobile_menu')}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-brand-border py-3.5 font-semibold text-brand-ink"
+              >
+                <Phone className="size-4" aria-hidden="true" />
+                Ring {contact.phone}
+              </a>
+              <p className="text-center text-xs text-brand-copy">{topBar.message}</p>
             </div>
           </div>
         </div>

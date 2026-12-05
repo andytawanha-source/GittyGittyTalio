@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { cookieConsent } from '@/data/content'
+import { hasMetaPixel } from '@/lib/config'
 
 type ConsentState = 'accepted' | 'rejected' | null
 
@@ -41,14 +42,14 @@ export function CookieBanner() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6 pointer-events-none">
-      <div className="max-w-2xl mx-auto bg-[#001430] rounded-xl shadow-2xl border border-white/10 p-5 md:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 pointer-events-auto">
+      <div className="max-w-2xl mx-auto bg-[#0f2747] rounded-xl shadow-2xl border border-white/10 p-5 md:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 pointer-events-auto">
         <div className="flex-1 min-w-0">
           <p className="font-heading text-white font-bold text-sm mb-1">{cookieConsent.heading}</p>
           <p className="text-slate-300 text-sm leading-relaxed">
-            {cookieConsent.body}{' '}
+            {hasMetaPixel ? cookieConsent.bodyMarketing : cookieConsent.body}{' '}
             <Link
               to="/cookiepolitik"
-              className="text-[#cf9ffe] underline hover:text-white transition-colors"
+              className="text-[#c9d6ea] underline hover:text-white transition-colors"
             >
               Læs mere
             </Link>
@@ -63,7 +64,7 @@ export function CookieBanner() {
           </button>
           <button
             onClick={accept}
-            className="px-4 py-2 rounded-lg bg-[#764aa1] text-white text-sm font-bold hover:bg-[#6b3f94] transition-colors"
+            className="px-4 py-2 rounded-lg bg-white text-[#0b1f3a] text-sm font-bold hover:bg-white/90 transition-colors"
           >
             {cookieConsent.acceptLabel}
           </button>

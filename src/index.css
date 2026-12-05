@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* shadcn design tokens */
   --background: oklch(1 0 0);
@@ -26,12 +26,13 @@
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
-  --brand-ink: #001430;
+  --brand-ink: #0b1f3a;
+  --brand-navy: #0f2747;
   --brand-copy: #43474f;
-  --brand-accent: #764aa1;
-  --brand-accent-soft: #cf9ffe;
-  --brand-accent-dark: #5b2f86;
-  --brand-surface: #f7f9fb;
+  --brand-accent: #1d3f6e;
+  --brand-accent-soft: #c9d6ea;
+  --brand-accent-dark: #13294a;
+  --brand-surface: #f6f7f9;
   --brand-surface-muted: #f2f4f6;
   --brand-surface-strong: #e6e8ea;
   --brand-surface-card: #eceef0;
@@ -63,6 +64,7 @@
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-heading: 'Manrope', system-ui, sans-serif;
   --color-brand-ink: var(--brand-ink);
+  --color-brand-navy: var(--brand-navy);
   --color-brand-copy: var(--brand-copy);
   --color-brand-accent: var(--brand-accent);
   --color-brand-accent-soft: var(--brand-accent-soft);
@@ -117,5 +119,16 @@
   }
   main {
     flex: 1;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  [id] {
+    scroll-margin-top: 6rem;
   }
 }

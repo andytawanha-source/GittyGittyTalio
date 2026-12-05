@@ -26,7 +26,7 @@ export function Blog() {
         </p>
         <a
           href={blogPage.newsletterMailto}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#764aa1] px-8 py-4 font-heading font-bold text-white transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1d3f6e] px-8 py-4 font-heading font-bold text-white transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
         >
           <Mail className="size-4" />
           {blogPage.newsletterButton}

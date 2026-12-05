@@ -1,3 +1,4 @@
+import { bookingPath } from '@/data/content'
 import { Link } from 'react-router-dom'
 import { PageHeading, SectionBadge } from '@/components/shared/page-primitives'
 import { ctaButtonClasses } from '@/components/shared/page-classes'
@@ -25,7 +26,7 @@ export function About() {
       </div>
 
       <div className="max-w-5xl mx-auto mb-28">
-        <span className="text-[#764aa1] font-bold tracking-widest uppercase text-xs">
+        <span className="text-[#1d3f6e] font-bold tracking-widest uppercase text-xs">
           {aboutPage.teamEyebrow}
         </span>
         <PageHeading as="h2" className="mt-4 mb-10 text-3xl md:text-4xl">
@@ -47,7 +48,7 @@ export function About() {
                 <h3 className="font-heading text-xl font-bold text-[#001430] mb-1">
                   {member.name}
                 </h3>
-                <p className="text-sm font-semibold text-[#764aa1] mb-4">{member.role}</p>
+                <p className="text-sm font-semibold text-[#1d3f6e] mb-4">{member.role}</p>
                 <p className="text-sm text-[#43474f] leading-relaxed line-clamp-4">{member.bio}</p>
               </div>
             </Link>
@@ -62,7 +63,7 @@ export function About() {
         <p className="text-lg text-[#43474f] mb-10 leading-relaxed max-w-2xl mx-auto">
           {aboutPage.closingBody}
         </p>
-        <Link to="/kontakt" className={ctaButtonClasses.primary}>
+        <Link to={bookingPath} className={ctaButtonClasses.primary}>
           {aboutPage.closingButton}
         </Link>
       </div>

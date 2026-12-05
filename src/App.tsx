@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { CookieBanner } from '@/components/ConsentBanner'
@@ -14,10 +15,22 @@ import { Privacy } from '@/pages/Privacy'
 import { Terms } from '@/pages/Terms'
 import { Cookies } from '@/pages/Cookies'
 import { NotFoundPage } from '@/pages/NotFoundPage'
+import { BookSamtale } from '@/pages/BookSamtale'
+import { trackPageView } from '@/lib/analytics'
+
+function RouteEffects() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    trackPageView(pathname)
+    if (!hash) window.scrollTo(0, 0)
+  }, [pathname, hash])
+  return null
+}
 
 export default function App() {
   return (
     <>
+      <RouteEffects />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -28,6 +41,7 @@ export default function App() {
         <Route path="/team/:slug" element={<Team />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/kontakt" element={<Contact />} />
+        <Route path="/book-samtale" element={<BookSamtale />} />
         <Route path="/privatlivspolitik" element={<Privacy />} />
         <Route path="/handelsbetingelser" element={<Terms />} />
         <Route path="/cookiepolitik" element={<Cookies />} />
