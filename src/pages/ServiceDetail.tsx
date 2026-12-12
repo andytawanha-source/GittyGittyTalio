@@ -1,4 +1,4 @@
-import { bookingPath } from '@/data/content'
+import { leadHref } from '@/lib/site'
 import { Navigate, Link, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { ServiceIcon } from '@/lib/icons'
@@ -99,8 +99,8 @@ export function ServiceDetail() {
             </div>
           )}
           <div className="flex flex-wrap gap-4">
-            <Link to={bookingPath} className={ctaButtonClasses.primary}>
-              {service.ctaPrimaryLabel ?? `Book gratis samtale om ${service.title.toLowerCase()}`}
+            <Link to={leadHref(service.slug)} className={ctaButtonClasses.primary}>
+              {`Få tilbud på ${service.title.toLowerCase()}`}
             </Link>
             {service.ctaSecondaryLabel && (
               <Link to="/services" className={ctaButtonClasses.secondary}>

@@ -5,7 +5,7 @@
 export const siteName = 'Talio'
 
 export const contact = {
-  email: 'kontakt@talio.dk',
+  email: 'info@talio.dk',
   phone: '+45 31 71 12 16',
   address: 'Fjeldhammervej 15, 2610 Rødovre',
   cvr: '46372867',
@@ -14,8 +14,11 @@ export const contact = {
 
 export const phoneHref = `tel:${contact.phone.replace(/\s+/g, '')}`
 
-/** Primary conversion target for every "Book gratis samtale" CTA. */
-export const bookingPath = '/book-samtale'
+/**
+ * Primary conversion target for every CTA: the 3-step form in the home
+ * hero. /book-samtale and /kontakt stay live for direct ad links.
+ */
+export const bookingPath = '/#lead'
 
 export const nav = {
   home: 'Forside',
@@ -23,7 +26,7 @@ export const nav = {
   about: 'Om os',
   blog: 'Blog',
   contact: 'Kontakt',
-  cta: 'Book gratis samtale',
+  cta: 'Få gratis samtale',
 }
 
 export const topBar = {
@@ -32,21 +35,22 @@ export const topBar = {
 }
 
 export const hero = {
-  eyebrow: 'Regnskab & rådgivning · København',
-  headingLine1: 'Vi skaber overblik',
-  headingLine2: '– I skaber vækst.',
-  heading: 'Vi skaber overblik – I skaber vækst.',
-  sub: 'Hos Talio handler det ikke kun om tal, men om at skabe værdi. Vi giver jer overblik, styring og rådgivning, så I kan træffe bedre beslutninger og vækste jeres forretning.',
-  cta1: 'Book en gratis samtale',
-  cta2: 'Se vores services',
+  eyebrow: 'Revisor & bogholder · Rødovre / København',
+  heading: 'Få styr på bogføring, regnskab og løn – med din egen faste revisor',
+  sub: 'Gratis, uforpligtende samtale. Svar inden for 24 timer.',
+  trustPoints: [
+    'Fast kontaktperson',
+    'Ingen skjulte gebyrer',
+    'Arbejder i e-conomic, Dinero, Billy og Uniconta',
+    '15+ års samlet revisionserfaring',
+  ],
+  // Fallback background while no hero video is configured.
+  image:
+    'https://cdn.sanity.io/images/mofuirr6/production/078e933edd3d8ab0d319c34e77b8b2916f635a8a-1536x1024.png',
+  imageAlt: 'Ali Ul-Hassan fra Talio præsenterer en økonomirapport på et kundemøde',
+  // Used on /book-samtale.
   trustTitle: '15+ års samlet revisionserfaring',
   trustBody: 'Fast kontaktperson – ingen callcenter, ingen ventetid.',
-  image:
-    'https://cdn.sanity.io/images/mofuirr6/production/c3cda3f5dedb906ca4aac8b39e94729e28648ed3-1086x1448.png',
-  imageAlt: 'Ali Ul-Hassan og Michelle Lauridsen fra Talio arbejder sammen ved en bærbar computer',
-  imageCaptionName: 'Ali & Michelle',
-  imageCaptionBody: 'Jeres faste team hos Talio',
-  imageCaptionRole: 'Indehaver & Revisor',
 }
 
 /** Key figures – each one is backed by existing site content. */
@@ -61,6 +65,50 @@ export const systems = {
   heading: 'Vi arbejder direkte i de systemer, I allerede bruger',
   items: ['e-conomic', 'Dinero', 'Billy', 'Uniconta'],
   note: '– og andre systemer. I behøver ikke skifte.',
+}
+
+/** Home: "Before / with Talio" contrast. */
+export const beforeAfter = {
+  eyebrow: 'Hvorfor skifte',
+  heading: 'Fra bilagsbunker til fast overblik',
+  beforeTitle: 'Uden fast revisor',
+  before: [
+    'Bilag i skuffer, mails og bilen',
+    'Moms og frister, der kommer bag på jer',
+    'Ingen løbende tal – kun et årsregnskab bagefter',
+    'Ny kontaktperson hver gang I ringer',
+  ],
+  afterTitle: 'Med Talio',
+  after: [
+    'Fast, digital arbejdsgang for bilag',
+    'Vi holder styr på moms, løn og frister',
+    'Løbende tal, I kan træffe beslutninger på',
+    'Én fast revisor, der kender jeres forretning',
+  ],
+}
+
+/** Home: how to get started. */
+export const gettingStarted = {
+  eyebrow: 'Sådan kommer I i gang',
+  heading: 'Tre trin – og vi klarer det tunge',
+  steps: [
+    { title: 'Udfyld på 30 sek.', body: 'Fortæl kort, hvad I har brug for. Ingen binding, ingen betaling.' },
+    { title: 'Gratis samtale og konkret forslag', body: 'Vi gennemgår jeres situation og giver et klart, gennemskueligt bud.' },
+    { title: 'Vi klarer skiftet', body: 'Vi henter data fra jeres nuværende revisor eller system, så I ikke skal.' },
+  ],
+  cta: 'Start med trin 1',
+}
+
+/**
+ * Home: social proof. Add REAL reviews only (copied from Google with the
+ * customer's name as shown there). While the list is empty, a neutral
+ * "we are taking new clients" block is shown instead.
+ */
+export const reviews: { quote: string; name: string; company?: string; source: 'Google' | 'Kunde' }[] = []
+
+export const socialProofFallback = {
+  heading: 'Vi tager imod nye kunder',
+  body: 'Talio er et ungt revisionsfirma med erfarne folk. Det betyder kort ventetid, personlig betjening og en revisor, der har tid til jer.',
 }
 
 export const servicesTeaser = {
@@ -138,8 +186,8 @@ export const whyTalio = {
 
 export const teamTeaser = {
   eyebrow: 'Mød holdet',
-  heading: 'Menneskerne bag jeres tal',
-  body: 'Hos Talio får I ikke et sagsnummer. I får to erfarne revisorer, der kender jeres forretning og er tilgængelige, når det betyder noget.',
+  heading: 'I taler direkte med den revisor, I samarbejder med',
+  body: 'Hos Talio får I ikke et sagsnummer eller et callcenter. I får to erfarne revisorer, der kender jeres forretning og er tilgængelige, når det betyder noget.',
 }
 
 /** Shown on the booking funnel: what the free call gives the customer. */
@@ -208,30 +256,37 @@ export const funnel = {
 }
 
 export const leadForm = {
-  step1Label: 'Hvad kan vi hjælpe jer med?',
-  step2Label: 'Om jeres virksomhed',
-  step3Label: 'Hvordan kontakter vi jer?',
-  services: ['Bogføring', 'Regnskab', 'Rådgivning', 'Lønadministration', 'Skattesag', 'Skift af revisor'],
-  companyTypeLabel: 'Hvilken type virksomhed?',
+  step1Label: 'Hvad skal vi hjælpe med?',
+  step2Label: 'Fortæl kort om virksomheden',
+  step3Label: 'Hvor kan vi fange dig?',
+  companyTypeLabel: 'Virksomhedstype',
   companyTypes: ['Enkeltmandsvirksomhed', 'ApS / A/S', 'Holdingselskab', 'Under opstart'],
   companySizeLabel: 'Antal ansatte',
   companySizes: ['0', '1–5', '6–20', '20+'],
-  currentSetupLabel: 'Hvordan håndteres økonomien i dag?',
-  currentSetups: ['Vi gør det selv', 'Har bogholder/revisor', 'Ingen løsning endnu'],
   meetingTypes: ['Telefon', 'Online møde', 'Møde på kontoret'],
   messageLabel: 'Andet vi bør vide? (valgfrit)',
-  next: 'Næste',
   back: 'Tilbage',
-  submit: 'Book gratis samtale',
+  submit: 'Få min gratis samtale',
   submitting: 'Sender…',
-  microcopy: 'Uforpligtende · Vi behandler jeres oplysninger fortroligt',
-  successHeading: 'Tak – vi har modtaget jeres henvendelse',
-  successBody:
-    'En af vores revisorer kontakter jer inden for 24 timer for at aftale tidspunktet for jeres gratis samtale.',
+  microcopy: 'Uforpligtende · Svar inden for 24 timer',
+  privacy: 'Vi bruger kun oplysningerne til at kontakte dig om din henvendelse.',
   mailtoHeading: 'Næsten færdig – send mailen',
   mailtoBody:
-    'Vi har åbnet jeres mailprogram med en udfyldt besked til kontakt@talio.dk. Henvendelsen er først sendt, når I trykker “Send” i mailen. Alternativt kan I ringe til os.',
+    'Vi har åbnet dit mailprogram med en udfyldt besked til info@talio.dk. Henvendelsen er først sendt, når du trykker “Send” i mailen. Du kan også ringe til os.',
   errorBody: 'Noget gik galt, og henvendelsen blev ikke sendt. Prøv igen, eller ring til os på',
+}
+
+/** Thank-you page shown after a successful submission (/tak). */
+export const thankYou = {
+  heading: 'Tak – vi kontakter dig inden for 24 timer',
+  body: 'vi har modtaget din henvendelse og sendt en bekræftelse til din e-mail. En af vores revisorer ringer dig op for at aftale den gratis samtale.',
+  callNow: 'Har du travlt? Ring direkte:',
+  detailsHeading: 'Vil du gøre samtalen endnu mere konkret?',
+  detailsBody: 'Valgfrit – fortæl hvordan du helst vil mødes, og om der er noget, vi bør kigge på inden.',
+  detailsSubmit: 'Send ekstra oplysninger',
+  detailsSent: 'Tak – vi har tilføjet oplysningerne til din henvendelse.',
+  calHeading: 'Eller book selv et tidspunkt',
+  calBody: 'Vælg et tidspunkt, der passer dig – så er samtalen på plads med det samme.',
 }
 
 export const midCta = {
@@ -252,8 +307,8 @@ export const aboutTeaser = {
 export const finalCta = {
   eyebrow: 'Kontakt',
   heading: 'Klar til en uforpligtende samtale?',
-  body: 'Vi tilbyder en gratis konsultation, hvor vi gennemgår jeres nuværende processer og identificerer optimeringsmuligheder.',
-  button: 'Book gratis konsultation',
+  body: 'Vi tilbyder en gratis samtale, hvor vi gennemgår jeres nuværende processer og giver et konkret forslag.',
+  button: 'Få gratis samtale',
 }
 
 export const aboutPage = {
@@ -293,7 +348,7 @@ export const blogPage = {
   newsletterHeading: 'Få ny indsigt direkte i indbakken',
   newsletterBody: 'Tilmeld dig Talios nyhedsbrev og få praktiske råd om økonomi, regnskab og virksomhedsdrift.',
   newsletterButton: 'Tilmeld dig',
-  newsletterMailto: 'mailto:kontakt@talio.dk?subject=Nyhedsbrev%20tilmelding',
+  newsletterMailto: 'mailto:info@talio.dk?subject=Nyhedsbrev%20tilmelding',
 }
 
 export const footer = {
@@ -313,11 +368,12 @@ export const footer = {
   contact: 'Kontakt',
 }
 
-export const socialLinks = [
-  { platform: 'linkedin', url: 'https://linkedin.com/talio' },
-  { platform: 'instagram', url: 'https://instagram.com' },
-  { platform: 'facebook', url: 'https://facebook.com' },
-]
+/**
+ * Add the real profile URLs here (e.g. https://www.facebook.com/<side>).
+ * The previous entries pointed to placeholder URLs and have been removed;
+ * with an empty list the footer shows no social icons.
+ */
+export const socialLinks: { platform: 'linkedin' | 'instagram' | 'facebook'; url: string }[] = []
 
 export const notFound = {
   heading: 'Siden blev ikke fundet',
@@ -330,8 +386,7 @@ export const notFound = {
 export const cookieConsent = {
   heading: 'Vi bruger cookies',
   body: 'Vi bruger kun nødvendige cookies til at få hjemmesiden til at fungere.',
-  bodyMarketing:
-    'Vi bruger nødvendige cookies til at få hjemmesiden til at fungere. Accepterer du, bruger vi også Meta Pixel til at måle og forbedre vores annoncer. Afviser du, sendes intet til Meta.',
+  bodyMarketing: 'Må vi bruge Meta Pixel til at måle vores annoncer? Afviser du, sendes intet til Meta.',
   acceptLabel: 'Accepter',
   rejectLabel: 'Afvis',
 }

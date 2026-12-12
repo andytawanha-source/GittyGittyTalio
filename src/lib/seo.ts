@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { SITE_URL, absoluteUrl } from '@/lib/site'
 
 // ---------------------------------------------------------------------------
 // Lightweight, dependency-free SEO utility.
@@ -14,7 +15,9 @@ import { useEffect } from 'react'
 export interface SeoMeta {
   title: string
   description: string
+  /** Path ("/kontakt") or absolute URL. Always normalised to https://www.talio.dk */
   canonical: string
+  noindex?: boolean
   ogTitle?: string
   ogDescription?: string
   ogImage?: string
@@ -31,6 +34,22 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   }
   el.setAttribute('content', content)
   return el
+}
+
+function canonicalUrl(value: string) {
+  try {
+    const u = new URL(value, SITE_URL)
+    return absoluteUrl(u.pathname.replace(/^\/da(?=\/|$)/, '') || '/')
+  } catch {
+    return absoluteUrl('/')
+  }
+}
+
+/** Default head tags for every route; pages override them with useSeo. */
+export function setDefaultHead(pathname: string) {
+  upsertLink('canonical', canonicalUrl(pathname))
+  upsertMeta('property', 'og:url', canonicalUrl(pathname))
+  upsertMeta('name', 'robots', 'index, follow')
 }
 
 function upsertLink(rel: string, href: string) {
@@ -51,12 +70,14 @@ export function useSeo(meta: SeoMeta) {
 
     const managedTags: HTMLElement[] = []
     managedTags.push(upsertMeta('name', 'description', meta.description))
-    managedTags.push(upsertLink('canonical', meta.canonical))
+    const canonical = canonicalUrl(meta.canonical)
+    managedTags.push(upsertLink('canonical', canonical))
+    managedTags.push(upsertMeta('name', 'robots', meta.noindex ? 'noindex, follow' : 'index, follow'))
 
     managedTags.push(upsertMeta('property', 'og:title', meta.ogTitle ?? meta.title))
     managedTags.push(upsertMeta('property', 'og:description', meta.ogDescription ?? meta.description))
     managedTags.push(upsertMeta('property', 'og:type', meta.ogType ?? 'website'))
-    managedTags.push(upsertMeta('property', 'og:url', meta.canonical))
+    managedTags.push(upsertMeta('property', 'og:url', canonical))
     managedTags.push(upsertMeta('property', 'og:locale', meta.locale ?? 'da_DK'))
     if (meta.ogImage) {
       managedTags.push(upsertMeta('property', 'og:image', meta.ogImage))
@@ -71,7 +92,7 @@ export function useSeo(meta: SeoMeta) {
       // Tags are left in place (harmless if overwritten by the next page's
       // useSeo call), except canonical which must not leak between routes.
     }
-  }, [meta.title, meta.description, meta.canonical, meta.ogTitle, meta.ogDescription, meta.ogImage, meta.ogType, meta.locale])
+  }, [meta.title, meta.description, meta.canonical, meta.noindex, meta.ogTitle, meta.ogDescription, meta.ogImage, meta.ogType, meta.locale])
 }
 
 /**
@@ -107,9 +128,9 @@ export function useJsonLd(id: string, data: unknown | unknown[]) {
 export const talioOrganization = {
   '@type': 'Organization',
   name: 'Talio ApS',
-  url: 'https://talio.dk/da',
-  logo: 'https://talio.dk/logo.svg',
-  email: 'kontakt@talio.dk',
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/logo.svg`,
+  email: 'info@talio.dk',
   telephone: '+45 31 71 12 16',
   address: {
     '@type': 'PostalAddress',

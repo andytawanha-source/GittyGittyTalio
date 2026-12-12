@@ -153,15 +153,50 @@ export function getAttribution(): Attribution {
 }
 
 // --- Event API ---------------------------------------------------------------
-function newEventId(event: string) {
-  return `${event}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+export function newEventId(event: string) {
+  const rand =
+    typeof crypto !== 'undefined' && 'randomUUID' in crypto
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`
+  return `${event}-${rand}`
+}
+
+function readCookie(name: string): string {
+  try {
+    const m = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`))
+    return m ? decodeURIComponent(m[1]) : ''
+  } catch {
+    return ''
+  }
+}
+
+/**
+ * Browser identifiers for the server-side Conversions API. Only returned
+ * when the visitor has accepted marketing cookies; otherwise empty.
+ * `fbc` is rebuilt from a stored fbclid when the _fbc cookie is missing
+ * (e.g. the pixel loaded after the click), as Meta recommends.
+ */
+export function getMetaBrowserIds(): { fbp?: string; fbc?: string } {
+  if (!hasMarketingConsent()) return {}
+  const fbp = readCookie('_fbp')
+  let fbc = readCookie('_fbc')
+  const fbclid = getAttribution().fbclid
+  if (!fbc && fbclid) fbc = `fb.1.${Date.now()}.${fbclid}`
+  return { ...(fbp ? { fbp } : {}), ...(fbc ? { fbc } : {}) }
 }
 
 /**
  * Track a funnel event. Returns false if the event was suppressed as a
- * duplicate (for once-per-session conversion events).
+ * duplicate (for once-per-session conversion events). Pass `eventId` when
+ * the same event is also sent server-side (Conversions API), so Meta can
+ * de-duplicate the two.
  */
-export function trackEvent(event: FunnelEvent, payload: Payload = {}, dedupeKey?: string): boolean {
+export function trackEvent(
+  event: FunnelEvent,
+  payload: Payload = {},
+  dedupeKey?: string,
+  eventIdOverride?: string,
+): boolean {
   if (typeof window === 'undefined') return false
 
   if (ONCE_PER_SESSION.has(event)) {
@@ -170,7 +205,7 @@ export function trackEvent(event: FunnelEvent, payload: Payload = {}, dedupeKey?
     fired.add(key)
   }
 
-  const eventId = newEventId(event)
+  const eventId = eventIdOverride || newEventId(event)
   window.dataLayer = window.dataLayer ?? []
   window.dataLayer.push({ event: `talio_${event}`, event_id: eventId, ...payload })
 

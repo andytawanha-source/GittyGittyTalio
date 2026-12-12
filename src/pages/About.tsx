@@ -1,4 +1,4 @@
-import { bookingPath } from '@/data/content'
+import { leadHref } from '@/lib/site'
 import { Link } from 'react-router-dom'
 import { PageHeading, SectionBadge } from '@/components/shared/page-primitives'
 import { ctaButtonClasses } from '@/components/shared/page-classes'
@@ -63,7 +63,7 @@ export function About() {
         <p className="text-lg text-[#43474f] mb-10 leading-relaxed max-w-2xl mx-auto">
           {aboutPage.closingBody}
         </p>
-        <Link to={bookingPath} className={ctaButtonClasses.primary}>
+        <Link to={leadHref()} className={ctaButtonClasses.primary}>
           {aboutPage.closingButton}
         </Link>
       </div>
