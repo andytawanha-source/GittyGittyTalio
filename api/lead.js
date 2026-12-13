@@ -76,6 +76,7 @@ async function sendEmail(apiKey, payload) {
 }
 
 function notificationHtml(title, rows) {
+  // Used for follow-ups: simple two-column table.
   return `<!doctype html><html><body style="margin:0;background:#f6f7f9;font-family:Arial,Helvetica,sans-serif;color:#0b1f3a">
 <div style="max-width:640px;margin:0 auto;padding:24px">
 <h2 style="margin:0 0 16px;font-size:20px">${escapeHtml(title)}</h2>
@@ -87,8 +88,50 @@ ${rows
   )
   .join('\n')}
 </table>
-<p style="font-size:12px;color:#43474f;margin-top:16px">Svar direkte på denne mail for at skrive til kunden.</p>
 </div></body></html>`
+}
+
+/** Lead card for info@talio.dk: who, how to reach them, what they need – tracking last. */
+function leadHtml(lead, time, deadline, trackingRows) {
+  const tel = `tel:+${normalizePhone(lead.phone)}`
+  const chip = (t) =>
+    `<span style="display:inline-block;margin:0 6px 6px 0;padding:6px 12px;border-radius:999px;background:#e8eef7;color:#0b1f3a;font-size:14px;font-weight:bold">${escapeHtml(t)}</span>`
+  const fact = (k, v) =>
+    v
+      ? `<tr><td style="padding:6px 0;color:#6b7280;font-size:14px;width:42%">${escapeHtml(k)}</td><td style="padding:6px 0;font-size:14px;font-weight:bold">${escapeHtml(v)}</td></tr>`
+      : ''
+  return `<!doctype html><html><body style="margin:0;background:#eef1f5;font-family:Arial,Helvetica,sans-serif;color:#0b1f3a">
+<div style="max-width:600px;margin:0 auto;padding:24px 14px">
+<div style="background:#0b1f3a;color:#fff;border-radius:12px 12px 0 0;padding:20px 24px">
+<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9fb3d1">Nyt lead fra talio.dk</div>
+<div style="font-size:24px;font-weight:bold;margin-top:6px">${escapeHtml(lead.name)}${lead.company ? ` <span style="font-weight:normal;color:#c9d6ea">· ${escapeHtml(lead.company)}</span>` : ''}</div>
+<div style="font-size:14px;color:#c9d6ea;margin-top:6px">Modtaget ${escapeHtml(time)} · Ring senest <strong style="color:#fff">${escapeHtml(deadline)}</strong></div>
+</div>
+<div style="background:#fff;border:1px solid #dde3ea;border-top:0;border-radius:0 0 12px 12px;padding:22px 24px">
+<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%"><tr>
+<td style="padding-right:6px"><a href="${tel}" style="display:block;text-align:center;background:#16a34a;color:#fff;text-decoration:none;font-weight:bold;font-size:16px;padding:14px;border-radius:8px">📞 Ring ${escapeHtml(lead.phone)}</a></td>
+<td style="padding-left:6px"><a href="mailto:${escapeHtml(lead.email)}" style="display:block;text-align:center;background:#0b1f3a;color:#fff;text-decoration:none;font-weight:bold;font-size:16px;padding:14px;border-radius:8px">✉️ Skriv til kunden</a></td>
+</tr></table>
+
+<h3 style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;margin:24px 0 8px">Har brug for hjælp til</h3>
+<div>${lead.services.length ? lead.services.map(chip).join('') : chip('Gratis samtale')}</div>
+
+<h3 style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;margin:18px 0 4px">Om virksomheden</h3>
+<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%">
+${fact('Virksomhedstype', lead.companyType)}${fact('Antal ansatte', lead.companySize)}${fact('Økonomien i dag', lead.currentSetup)}${fact('Foretrukken samtale', lead.meetingType)}
+${fact('Telefon', lead.phone)}${fact('E-mail', lead.email)}
+</table>
+${
+  lead.message
+    ? `<h3 style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;margin:18px 0 6px">Besked fra kunden</h3><div style="background:#f6f7f9;border-left:4px solid #0b1f3a;padding:12px 14px;font-size:15px;line-height:1.5">${escapeHtml(lead.message).replace(/\n/g, '<br>')}</div>`
+    : ''
+}
+<h3 style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#9ca3af;margin:26px 0 4px">Kilde &amp; tracking</h3>
+<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;font-size:12px;color:#6b7280">
+${trackingRows.map(([k, v]) => `<tr><td style="padding:2px 0;width:42%">${escapeHtml(k)}</td><td style="padding:2px 0">${escapeHtml(v)}</td></tr>`).join('')}
+</table>
+<p style="font-size:12px;color:#9ca3af;margin:18px 0 0">Tip: tryk "Svar" for at skrive direkte til kunden.</p>
+</div></div></body></html>`
 }
 
 function confirmationHtml(firstName) {
@@ -230,7 +273,7 @@ export default async function handler(req, res) {
         from,
         to: [to],
         reply_to: lead.email,
-        subject: `Supplerende oplysninger: ${lead.name}`,
+        subject: `➕ Ekstra info fra lead: ${lead.name}`,
         text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
         html: notificationHtml('Supplerende oplysninger til henvendelse', rows),
       })
@@ -243,6 +286,30 @@ export default async function handler(req, res) {
 
   // --- New lead ------------------------------------------------------------
   const a = lead.attribution
+  const deadline = new Intl.DateTimeFormat('da-DK', {
+    timeZone: 'Europe/Copenhagen',
+    weekday: 'long',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(Date.now() + 24 * 3600 * 1000))
+  const SOURCES = {
+    home_hero: 'Forsiden (hero)',
+    home_contact: 'Forsiden (bund)',
+    contact_page: 'Kontaktsiden',
+    funnel_booking: 'Book samtale-siden',
+    craftsmen_landing: 'Håndværkersiden',
+  }
+  const trackingRows = [
+    ['Formular', SOURCES[lead.source] || lead.source],
+    ['Side', lead.page || '–'],
+    ...(a.landing_page ? [['Landingsside', a.landing_page]] : []),
+    ...['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid']
+      .filter((k) => a[k])
+      .map((k) => [k, a[k]]),
+    ['Kom fra annonce', a.fbclid ? 'Ja – Meta (Facebook/Instagram)' : a.gclid ? 'Ja – Google Ads' : a.utm_source ? `Ja – ${a.utm_source}` : 'Nej / direkte'],
+    ['Cookie-samtykke', lead.consent ? 'Ja' : 'Nej'],
+    ['Lead-ID', lead.eventId || '–'],
+  ]
   const rows = [
     ['Navn', lead.name],
     ['Telefon', lead.phone],
@@ -251,32 +318,24 @@ export default async function handler(req, res) {
     ['Ydelse', lead.services.join(', ') || '–'],
     ['Virksomhedstype', lead.companyType || '–'],
     ['Antal ansatte', lead.companySize || '–'],
-    ...(lead.currentSetup ? [['Nuværende løsning', lead.currentSetup]] : []),
-    ...(lead.meetingType ? [['Foretrukken mødeform', lead.meetingType]] : []),
+    ...(lead.currentSetup ? [['Økonomien i dag', lead.currentSetup]] : []),
+    ...(lead.meetingType ? [['Foretrukken samtale', lead.meetingType]] : []),
     ...(lead.message ? [['Besked', lead.message]] : []),
-    ['Formular', lead.source],
-    ['Side', lead.page || '–'],
-    ['Landingsside', a.landing_page || '–'],
-    ['utm_source', a.utm_source || '–'],
-    ['utm_medium', a.utm_medium || '–'],
-    ['utm_campaign', a.utm_campaign || '–'],
-    ['utm_content', a.utm_content || '–'],
-    ['utm_term', a.utm_term || '–'],
-    ['fbclid', a.fbclid || '–'],
-    ['gclid', a.gclid || '–'],
-    ['Cookie-samtykke (marketing)', lead.consent ? 'Ja' : 'Nej'],
-    ['Lead-ID', lead.eventId || '–'],
-    ['Tidspunkt', time],
+    ['Modtaget', time],
+    ['Ring senest', deadline],
+    ...trackingRows,
   ]
+  const who = [lead.companyType, lead.companySize ? `${lead.companySize} ansatte` : ''].filter(Boolean).join(', ')
+  const subject = `🔔 Nyt lead: ${lead.services.join(' + ') || 'Gratis samtale'} – ${lead.name}${who ? ` (${who})` : ''}`
 
   try {
     await sendEmail(apiKey, {
       from,
       to: [to],
       reply_to: lead.email,
-      subject: `Nyt lead: ${lead.name} – ${lead.services.join(', ') || 'gratis samtale'}${a.utm_source ? ` (${a.utm_source})` : ''}`,
+      subject,
       text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
-      html: notificationHtml('Nyt lead fra talio.dk', rows),
+      html: leadHtml(lead, time, deadline, trackingRows),
     })
   } catch (err) {
     console.error('Lead delivery failed', err)
