@@ -12,8 +12,9 @@ export function Footer() {
     { label: footerCopy.home, to: '/' },
     { label: footerCopy.services, to: '/services' },
     { label: 'Om os', to: '/om-os' },
+    { label: footerCopy.blog, to: '/blog' },
     { label: footerCopy.contact, to: '/kontakt' },
-    { label: 'Få gratis samtale', to: bookingPath },
+    { label: 'Book gratis samtale', to: bookingPath },
   ]
   const legal = [
     { label: footerCopy.privacy, to: '/privatlivspolitik' },
@@ -98,9 +99,9 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-14 flex max-w-7xl flex-col gap-4 border-t border-white/10 px-5 pt-6 pb-28 text-xs md:pb-6 text-white/50 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+      <div className="mx-auto mt-14 flex max-w-7xl flex-col gap-4 border-t border-white/10 px-5 py-6 text-xs text-white/50 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
         <p>
-          © {new Date().getFullYear()} {contact.legalName} · CVR: {contact.cvr} · {contact.address}
+          © {new Date().getFullYear()} {contact.legalName} · Alle rettigheder forbeholdes · CVR: {contact.cvr}
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {legal.map((l) => (

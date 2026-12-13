@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, Check, CheckCircle2, Clock, Phone, Plus, X } from 'lucide-react'
 import { LeadForm } from '@/components/funnel/LeadForm'
 import { CalendarBooking } from '@/components/funnel/CalendarBooking'
@@ -16,6 +16,38 @@ function scrollToBooking(placement: string) {
   document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
+function StickyBookingBar({ hidden }: { hidden: boolean }) {
+  return (
+    <div
+      className={
+        'fixed inset-x-0 bottom-0 z-30 border-t border-brand-border bg-white/95 p-3 backdrop-blur transition-transform duration-300 md:hidden ' +
+        (hidden ? 'translate-y-full' : 'translate-y-0')
+      }
+      aria-hidden={hidden}
+    >
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          tabIndex={hidden ? -1 : 0}
+          onClick={() => scrollToBooking('sticky_mobile')}
+          className="flex-1 rounded-md bg-brand-ink px-4 py-3.5 font-heading text-sm font-semibold text-white"
+        >
+          {funnel.cta}
+        </button>
+        <a
+          href={phoneHref}
+          tabIndex={hidden ? -1 : 0}
+          onClick={() => trackEvent('PhoneClick', { placement: 'sticky_mobile' })}
+          aria-label={`Ring til Talio på ${contact.phone}`}
+          className="flex size-12 items-center justify-center rounded-md border border-brand-border text-brand-ink"
+        >
+          <Phone className="size-5" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  )
+}
+
 export function BookSamtale() {
   useSeo({
     title: 'Book en gratis samtale med en revisor | Talio',
@@ -26,15 +58,29 @@ export function BookSamtale() {
 
   const bookingRef = useRef<HTMLElement>(null)
   const heroRef = useRef<HTMLElement>(null)
+  const [stickyHidden, setStickyHidden] = useState(true)
 
   useEffect(() => {
     trackEvent('ViewContent', { content_name: 'book-samtale' })
   }, [])
 
+  // Sticky CTA: hidden while the hero CTA or the booking section is visible.
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    const visible = new Map<Element, boolean>()
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => visible.set(e.target, e.isIntersecting))
+      setStickyHidden([...visible.values()].some(Boolean))
+    })
+    if (heroRef.current) io.observe(heroRef.current)
+    if (bookingRef.current) io.observe(bookingRef.current)
+    return () => io.disconnect()
+  }, [])
+
   const lead = team[0]
 
   return (
-    <main>
+    <main className="pb-20 md:pb-0">
       {/* Hero */}
       <section ref={heroRef} className="bg-brand-navy text-white">
         <div className="mx-auto max-w-5xl px-5 pb-14 pt-12 text-center sm:px-6 lg:pb-20 lg:pt-20">
@@ -134,7 +180,7 @@ export function BookSamtale() {
       </section>
 
       {/* Booking */}
-      <section id="booking" data-lead-target ref={bookingRef} className="bg-brand-navy py-16 text-white lg:py-24">
+      <section id="booking" ref={bookingRef} className="bg-brand-navy py-16 text-white lg:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
           <div className="lg:col-span-5">
             <span className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/60">
@@ -276,6 +322,7 @@ export function BookSamtale() {
         </div>
       </section>
 
+      <StickyBookingBar hidden={stickyHidden} />
     </main>
   )
 }

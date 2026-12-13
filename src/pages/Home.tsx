@@ -1,47 +1,29 @@
 import { HeroSection } from '@/components/HeroSection'
-import {
-  AudienceTabs,
-  BeforeAfter,
-  GettingStarted,
-  HomeFaq,
-  HomeFinalCta,
-  ServiceCards,
-  SocialProof,
-  SystemsBar,
-} from '@/components/home/HomeSections'
+import { KeyFigures } from '@/components/home/KeyFigures'
+import { ServicesSection } from '@/components/ServicesSection'
+import { IndustrySection } from '@/components/home/IndustrySection'
+import { AboutSection } from '@/components/AboutSection'
 import { TeamTeaser } from '@/components/home/TeamTeaser'
-import { funnel } from '@/data/content'
-import { useJsonLd, useSeo, talioOrganization } from '@/lib/seo'
+import { FinalCtaSection } from '@/components/FinalCtaSection'
+import { useSeo } from '@/lib/seo'
 
 export function Home() {
   useSeo({
-    title: 'Revisor & bogholder til din virksomhed | Talio – Rødovre/København',
+    title: 'Talio — Regnskab & Rådgivning i København',
     description:
-      'Få styr på bogføring, regnskab og løn med din egen faste revisor. Gratis, uforpligtende samtale – svar inden for 24 timer. Vi arbejder i e-conomic, Dinero, Billy og Uniconta.',
+      'Talio leverer bogføring, regnskab, rådgivning, lønadministration og skattesager til danske virksomheder. Book en gratis, uforpligtende samtale.',
     canonical: '/',
   })
-
-  useJsonLd('home', [
-    { '@context': 'https://schema.org', ...talioOrganization, '@type': 'AccountingService' },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: funnel.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-    },
-  ])
 
   return (
     <main>
       <HeroSection />
-      <SystemsBar />
-      <ServiceCards />
-      <AudienceTabs />
-      <BeforeAfter />
-      <GettingStarted />
+      <KeyFigures />
+      <ServicesSection />
+      <IndustrySection />
+      <AboutSection />
       <TeamTeaser />
-      <SocialProof />
-      <HomeFaq />
-      <HomeFinalCta />
+      <FinalCtaSection />
     </main>
   )
 }

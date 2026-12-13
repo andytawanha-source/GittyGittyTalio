@@ -57,18 +57,7 @@ function bootstrapCal() {
  * Availability, the booking and the confirmation e-mail all come from the
  * real Cal.com event type – nothing here is simulated.
  */
-export function CalInline({
-  prefillMeeting,
-  prefillName,
-  prefillEmail,
-  countAsLead = true,
-}: {
-  prefillMeeting?: string
-  prefillName?: string
-  prefillEmail?: string
-  /** false on /tak: the lead was already counted when the form was sent. */
-  countAsLead?: boolean
-}) {
+function CalInline({ prefillMeeting }: { prefillMeeting?: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
   const [ready, setReady] = useState(false)
@@ -106,15 +95,12 @@ export function CalInline({
     const metadata: Record<string, string> = {}
     for (const [k, v] of Object.entries(attribution)) if (v) metadata[`metadata[${k}]`] = v
     if (prefillMeeting) metadata['metadata[samtaleform]'] = prefillMeeting
-    const prefill: Record<string, string> = {}
-    if (prefillName) prefill.name = prefillName
-    if (prefillEmail) prefill.email = prefillEmail
 
     const api = Cal.ns![NAMESPACE]
     api('inline', {
       elementOrSelector: `#${elementId}`,
       calLink: config.calLink,
-      config: { layout: 'month_view', theme: 'light', ...prefill, ...metadata },
+      config: { layout: 'month_view', theme: 'light', ...metadata },
     })
     api('ui', {
       theme: 'light',
@@ -126,7 +112,7 @@ export function CalInline({
     const onBooked = () => {
       setBooked(true)
       trackEvent('Schedule', { content_name: 'gratis-samtale' }, 'cal')
-      if (countAsLead) trackEvent('Lead', { content_name: 'cal-booking' }, 'cal')
+      trackEvent('Lead', { content_name: 'cal-booking' }, 'cal')
     }
     api('on', { action: 'bookingSuccessfulV2', callback: onBooked })
     api('on', { action: 'bookingSuccessful', callback: onBooked })
@@ -145,7 +131,7 @@ export function CalInline({
       window.removeEventListener('blur', onBlur)
       window.clearTimeout(t)
     }
-  }, [visible, prefillMeeting, prefillName, prefillEmail, countAsLead])
+  }, [visible, prefillMeeting])
 
   return (
     <div ref={containerRef} className="relative min-h-[560px] overflow-hidden rounded-xl bg-white">

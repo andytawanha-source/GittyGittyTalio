@@ -12,6 +12,7 @@ import { CraftsmenPricing } from '@/components/craftsmen/CraftsmenPricing'
 import { CraftsmenFormSection } from '@/components/craftsmen/CraftsmenForm'
 import { CraftsmenFaq } from '@/components/craftsmen/CraftsmenFaq'
 import { CraftsmenFinalCta } from '@/components/craftsmen/CraftsmenFinalCta'
+import { StickyMobileCta } from '@/components/craftsmen/StickyMobileCta'
 import { useSeo, useJsonLd, talioOrganization } from '@/lib/seo'
 import { craftsmenHero, craftsmenFaq } from '@/data/craftsmen'
 import { track } from '@/lib/analytics'
@@ -108,6 +109,7 @@ export function CraftsmenLanding() {
       <CraftsmenFaq />
       <CraftsmenFinalCta />
 
+      <StickyMobileCta />
     </main>
   )
 }
