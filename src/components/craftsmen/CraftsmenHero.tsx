@@ -18,14 +18,14 @@ export function CraftsmenHero() {
 
           <div className="flex flex-wrap gap-4">
             <Link
-              to="/kontakt"
+              to="#tilbud"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-ink px-8 py-4 font-heading font-bold text-white transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
               onClick={() => track('crafts_cta_hero_click', { placement: 'hero_primary' })}
             >
               {craftsmenHero.ctaPrimary}
             </Link>
             <Link
-              to="/kontakt"
+              to="#tilbud"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-surface-strong px-8 py-4 font-heading font-bold text-brand-ink transition-all duration-300 hover:bg-brand-border"
               onClick={() => track('crafts_cta_hero_click', { placement: 'hero_secondary' })}
             >

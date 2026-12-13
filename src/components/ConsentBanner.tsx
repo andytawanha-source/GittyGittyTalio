@@ -40,31 +40,32 @@ export function CookieBanner() {
 
   if (consent !== null) return null
 
+  // Mobile: one compact bar at the very bottom (never covers hero, text or
+  // form). Desktop: small card in the bottom-left corner.
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6 pointer-events-none">
-      <div className="max-w-2xl mx-auto bg-[#0f2747] rounded-xl shadow-2xl border border-white/10 p-5 md:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 pointer-events-auto">
-        <div className="flex-1 min-w-0">
-          <p className="font-heading text-white font-bold text-sm mb-1">{cookieConsent.heading}</p>
-          <p className="text-slate-300 text-sm leading-relaxed">
-            {hasMetaPixel ? cookieConsent.bodyMarketing : cookieConsent.body}{' '}
-            <Link
-              to="/cookiepolitik"
-              className="text-[#c9d6ea] underline hover:text-white transition-colors"
-            >
-              Læs mere
-            </Link>
-          </p>
-        </div>
-        <div className="flex gap-2 shrink-0">
+    <div
+      role="region"
+      aria-label="Cookie-samtykke"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-white/10 bg-[#0f2747] px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(4,14,30,0.25)] md:inset-x-auto md:bottom-5 md:left-5 md:max-w-md md:rounded-xl md:border md:p-5"
+    >
+      <div className="flex items-center gap-3 md:flex-col md:items-stretch">
+        <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-slate-200 md:text-sm">
+          <span className="hidden font-heading font-bold text-white md:mb-1 md:block">{cookieConsent.heading}</span>
+          {hasMetaPixel ? cookieConsent.bodyMarketing : cookieConsent.body}{' '}
+          <Link to="/cookiepolitik" className="whitespace-nowrap text-[#c9d6ea] underline hover:text-white">
+            Læs mere
+          </Link>
+        </p>
+        <div className="flex shrink-0 gap-2 md:justify-end">
           <button
             onClick={reject}
-            className="px-4 py-2 rounded-lg border border-white/20 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+            className="rounded-md border border-white/25 px-3 py-2 text-[13px] font-medium text-white hover:bg-white/10 md:px-4 md:text-sm"
           >
             {cookieConsent.rejectLabel}
           </button>
           <button
             onClick={accept}
-            className="px-4 py-2 rounded-lg bg-white text-[#0b1f3a] text-sm font-bold hover:bg-white/90 transition-colors"
+            className="rounded-md bg-white px-3 py-2 text-[13px] font-bold text-[#0b1f3a] hover:bg-white/90 md:px-4 md:text-sm"
           >
             {cookieConsent.acceptLabel}
           </button>

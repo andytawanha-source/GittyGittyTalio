@@ -17,7 +17,7 @@ import { useSeo, useJsonLd, talioOrganization } from '@/lib/seo'
 import { craftsmenHero, craftsmenFaq } from '@/data/craftsmen'
 import { track } from '@/lib/analytics'
 
-const CANONICAL_URL = 'https://talio.dk/da/services/bogholder-til-haandvaerkere'
+const CANONICAL_URL = 'https://www.talio.dk/services/bogholder-til-haandvaerkere'
 const OG_IMAGE = craftsmenHero.image
 
 export function CraftsmenLanding() {
@@ -38,8 +38,8 @@ export function CraftsmenLanding() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Forside', item: 'https://talio.dk/da' },
-      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://talio.dk/da/services' },
+      { '@type': 'ListItem', position: 1, name: 'Forside', item: 'https://www.talio.dk/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://www.talio.dk/services' },
       { '@type': 'ListItem', position: 3, name: 'Bogholder til håndværkere', item: CANONICAL_URL },
     ],
   }

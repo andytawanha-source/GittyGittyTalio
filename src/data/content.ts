@@ -5,7 +5,7 @@
 export const siteName = 'Talio'
 
 export const contact = {
-  email: 'kontakt@talio.dk',
+  email: 'info@talio.dk',
   phone: '+45 31 71 12 16',
   address: 'Fjeldhammervej 15, 2610 Rødovre',
   cvr: '46372867',
@@ -230,7 +230,7 @@ export const leadForm = {
     'En af vores revisorer kontakter jer inden for 24 timer for at aftale tidspunktet for jeres gratis samtale.',
   mailtoHeading: 'Næsten færdig – send mailen',
   mailtoBody:
-    'Vi har åbnet jeres mailprogram med en udfyldt besked til kontakt@talio.dk. Henvendelsen er først sendt, når I trykker “Send” i mailen. Alternativt kan I ringe til os.',
+    'Vi har åbnet jeres mailprogram med en udfyldt besked til info@talio.dk. Henvendelsen er først sendt, når I trykker “Send” i mailen. Alternativt kan I ringe til os.',
   errorBody: 'Noget gik galt, og henvendelsen blev ikke sendt. Prøv igen, eller ring til os på',
 }
 
@@ -293,7 +293,7 @@ export const blogPage = {
   newsletterHeading: 'Få ny indsigt direkte i indbakken',
   newsletterBody: 'Tilmeld dig Talios nyhedsbrev og få praktiske råd om økonomi, regnskab og virksomhedsdrift.',
   newsletterButton: 'Tilmeld dig',
-  newsletterMailto: 'mailto:kontakt@talio.dk?subject=Nyhedsbrev%20tilmelding',
+  newsletterMailto: 'mailto:info@talio.dk?subject=Nyhedsbrev%20tilmelding',
 }
 
 export const footer = {
@@ -313,11 +313,8 @@ export const footer = {
   contact: 'Kontakt',
 }
 
-export const socialLinks = [
-  { platform: 'linkedin', url: 'https://linkedin.com/talio' },
-  { platform: 'instagram', url: 'https://instagram.com' },
-  { platform: 'facebook', url: 'https://facebook.com' },
-]
+/** Add real profile URLs here; placeholder links were removed (empty list = no icons). */
+export const socialLinks: { platform: string; url: string }[] = []
 
 export const notFound = {
   heading: 'Siden blev ikke fundet',
@@ -330,8 +327,7 @@ export const notFound = {
 export const cookieConsent = {
   heading: 'Vi bruger cookies',
   body: 'Vi bruger kun nødvendige cookies til at få hjemmesiden til at fungere.',
-  bodyMarketing:
-    'Vi bruger nødvendige cookies til at få hjemmesiden til at fungere. Accepterer du, bruger vi også Meta Pixel til at måle og forbedre vores annoncer. Afviser du, sendes intet til Meta.',
+  bodyMarketing: 'Må vi bruge Meta Pixel til at måle vores annoncer? Afviser du, sendes intet til Meta.',
   acceptLabel: 'Accepter',
   rejectLabel: 'Afvis',
 }

@@ -49,7 +49,7 @@ export function CraftsmenExpert() {
                   Se profil
                 </Link>
                 <a
-                  href="/kontakt"
+                  href="#tilbud"
                   className="inline-flex items-center gap-2 text-sm font-bold text-brand-ink hover:text-brand-accent"
                   onClick={() => track('crafts_cta_midpage_click', { placement: `expert_${member.slug}` })}
                 >

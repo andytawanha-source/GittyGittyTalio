@@ -17,13 +17,28 @@ import { Cookies } from '@/pages/Cookies'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { BookSamtale } from '@/pages/BookSamtale'
 import { trackPageView } from '@/lib/analytics'
+import { setDefaultHead } from '@/lib/seo'
 
 function RouteEffects() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
   useEffect(() => {
+    setDefaultHead(pathname)
     trackPageView(pathname)
-    if (!hash) window.scrollTo(0, 0)
-  }, [pathname, hash])
+  }, [pathname])
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0)
+      return
+    }
+    const id = decodeURIComponent(hash.slice(1))
+    let tries = 0
+    const tick = () => {
+      const el = document.getElementById(id)
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      else if (tries++ < 20) window.setTimeout(tick, 50)
+    }
+    tick()
+  }, [pathname, hash, key])
   return null
 }
 

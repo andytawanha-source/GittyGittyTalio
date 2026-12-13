@@ -6,7 +6,7 @@ export function Contact() {
     title: 'Kontakt Talio — Book en gratis samtale',
     description:
       'Kontakt Talio på telefon, e-mail eller via formularen. Vi svarer inden for 24 timer og tilbyder en gratis, uforpligtende samtale.',
-    canonical: 'https://talio.dk/kontakt',
+    canonical: '/kontakt',
   })
 
   return (

@@ -1,7 +1,7 @@
 import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, ShieldCheck, Mail } from 'lucide-react'
 import { contact, leadForm as copy, phoneHref } from '@/data/content'
-import { getAttribution, trackEvent } from '@/lib/analytics'
+import { getAttribution, getMetaBrowserIds, hasMarketingConsent, newEventId, trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 type Step = 1 | 2 | 3
@@ -171,11 +171,15 @@ export function LeadForm({ source, className }: { source: string; className?: st
     if (Object.keys(errs).length) return
 
     setStatus('submitting')
+    const eventId = newEventId('Lead')
     const payload = {
       ...state,
       source,
       page: window.location.pathname,
       attribution: getAttribution(),
+      eventId,
+      consent: hasMarketingConsent(),
+      ...getMetaBrowserIds(),
     }
 
     let result: 'ok' | 'not_configured' | 'error' = 'error'
@@ -199,7 +203,7 @@ export function LeadForm({ source, className }: { source: string; className?: st
     const meta = { form: source, services: state.services.join('|'), meeting_type: state.meetingType }
     if (result === 'ok') {
       trackEvent('FormComplete', { ...meta, method: 'api' }, source)
-      trackEvent('Lead', { content_name: source }, source)
+      trackEvent('Lead', { content_name: source }, source, eventId)
       setStatus('success')
     } else if (result === 'not_configured') {
       // No server-side delivery configured: hand over to the mail client.

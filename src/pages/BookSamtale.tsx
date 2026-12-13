@@ -53,7 +53,7 @@ export function BookSamtale() {
     title: 'Book en gratis samtale med en revisor | Talio',
     description:
       'Book en gratis og uforpligtende samtale med Talio. Vi gennemgår jeres bogføring, regnskab og løn og viser, hvor I kan få mere overblik.',
-    canonical: 'https://talio.dk/book-samtale',
+    canonical: '/book-samtale',
   })
 
   const bookingRef = useRef<HTMLElement>(null)

@@ -12,7 +12,7 @@ export function Home() {
     title: 'Talio — Regnskab & Rådgivning i København',
     description:
       'Talio leverer bogføring, regnskab, rådgivning, lønadministration og skattesager til danske virksomheder. Book en gratis, uforpligtende samtale.',
-    canonical: 'https://talio.dk/',
+    canonical: '/',
   })
 
   return (

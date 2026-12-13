@@ -1,3 +1,30 @@
 {
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/da", "destination": "/", "permanent": true },
+    { "source": "/da/:path*", "destination": "/:path*", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/services", "destination": "/index.html" },
+    { "source": "/services/:slug(bogfoering|regnskab|raadgivning|lonadministration|skattesager|bogholder-til-haandvaerkere)", "destination": "/index.html" },
+    { "source": "/team/:slug(alihassan|michellelauridsen)", "destination": "/index.html" },
+    { "source": "/:page(om-os|blog|kontakt|book-samtale|tak|privatlivspolitik|handelsbetingelser|cookiepolitik)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/video/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+    },
+    {
+      "source": "/tak",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ]
 }

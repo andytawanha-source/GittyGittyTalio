@@ -16,7 +16,7 @@ export function CraftsmenFinalCta() {
 
         <div className="flex flex-wrap items-center justify-center gap-4">
           <Link
-            to="/kontakt"
+            to="#tilbud"
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-accent px-8 py-4 font-heading font-bold text-white transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
             onClick={() => track('crafts_cta_midpage_click', { placement: 'final_cta' })}
           >

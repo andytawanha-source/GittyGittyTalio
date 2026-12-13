@@ -3,7 +3,7 @@ import { Send, ArrowLeft, CheckCircle2, AlertCircle } from 'lucide-react'
 import { PageHeading, SectionBadge } from '@/components/shared/page-primitives'
 import { craftsmenFormCopy } from '@/data/craftsmen'
 import { contact } from '@/data/content'
-import { getAttribution, track, trackEvent } from '@/lib/analytics'
+import { getAttribution, getMetaBrowserIds, hasMarketingConsent, newEventId, track, trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 type Step = 1 | 2
@@ -84,6 +84,7 @@ export function CraftsmenForm() {
     setStatus('submitting')
     track('crafts_form_submit')
 
+    const eventId = newEventId('Lead')
     // 1) Try server-side delivery (/api/lead). 2) If that is not configured,
     // fall back to the visitor's mail client like before.
     try {
@@ -102,6 +103,9 @@ export function CraftsmenForm() {
           message: state.note,
           page: window.location.pathname,
           attribution: getAttribution(),
+          eventId,
+          consent: hasMarketingConsent(),
+          ...getMetaBrowserIds(),
         }),
       })
       const isJson = (res.headers.get('content-type') ?? '').includes('application/json')
@@ -110,7 +114,7 @@ export function CraftsmenForm() {
         setStatus('success')
         track('crafts_form_success')
         trackEvent('FormComplete', { form: 'craftsmen', method: 'api' }, 'craftsmen')
-        trackEvent('Lead', { content_name: 'craftsmen' }, 'craftsmen')
+        trackEvent('Lead', { content_name: 'craftsmen' }, 'craftsmen', eventId)
         return
       }
       if (data.error !== 'not_configured') throw new Error(data.error)
@@ -360,7 +364,7 @@ export function CraftsmenForm() {
 
 export function CraftsmenFormSection() {
   return (
-    <section id="tilbud" className="bg-brand-surface px-6 py-24 lg:px-8 lg:py-32">
+    <section id="tilbud" data-lead-target className="bg-brand-surface px-6 py-24 lg:px-8 lg:py-32">
       <div className="mx-auto max-w-3xl text-center mb-12">
         <SectionBadge className="mb-6">Få et tilbud</SectionBadge>
         <PageHeading as="h2" className="mb-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">

@@ -34,7 +34,7 @@ export function StickyMobileCta() {
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-brand-border bg-white/95 p-3 backdrop-blur-sm md:hidden">
       <div className="flex items-center gap-2">
         <Link
-          to="/kontakt"
+          to="#tilbud"
           className="flex-1 inline-flex items-center justify-center rounded-lg bg-brand-ink px-4 py-3 text-sm font-heading font-bold text-white active:scale-[0.98] transition-transform"
           onClick={() => track('crafts_cta_sticky_click', { placement: 'sticky_primary' })}
         >

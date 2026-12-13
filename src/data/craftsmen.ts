@@ -292,7 +292,7 @@ export const craftsmenFormCopy = {
   successBody:
     'Din mailapp åbner med forespørgslen udfyldt. Send den, så vender vi tilbage inden for 24 timer.',
   errorHeading: 'Noget gik galt',
-  errorBody: 'Vi kunne ikke åbne din mailapp. Skriv i stedet direkte til kontakt@talio.dk, så svarer vi hurtigst muligt.',
+  errorBody: 'Vi kunne ikke åbne din mailapp. Skriv i stedet direkte til info@talio.dk, så svarer vi hurtigst muligt.',
   nextLabel: 'Næste',
   backLabel: 'Tilbage',
 }
