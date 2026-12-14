@@ -26,12 +26,15 @@ function RouteEffects() {
     trackPageView(pathname)
   }, [pathname])
   useEffect(() => {
-    if (!hash) {
+    // Visitors from an ad (utm_source / fbclid in the URL) land directly on
+    // the lead form, so the ad link itself needs no "#lead".
+    const fromAd = /[?&](utm_source|fbclid)=/.test(window.location.search)
+    if (!hash && !(fromAd && pathname === '/')) {
       window.scrollTo(0, 0)
       return
     }
     // Meta can append URL parameters after the fragment ("#lead?utm_source=…").
-    const id = decodeURIComponent(hash.slice(1)).split(/[?&]/)[0]
+    const id = hash ? decodeURIComponent(hash.slice(1)).split(/[?&]/)[0] : 'lead'
     let tries = 0
     const tick = () => {
       const el = document.getElementById(id)
