@@ -79,6 +79,20 @@ export function hasMarketingConsent(): boolean {
   }
 }
 
+/**
+ * Records an explicit opt-in given somewhere other than the banner (e.g. the
+ * unticked checkbox in the lead form) and loads the pixel right away.
+ */
+export function grantMarketingConsent() {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem('cookie_consent', 'accepted')
+  } catch {
+    // Storage unavailable – consent applies to this page view only.
+  }
+  window.dispatchEvent(new Event('talio:cookie-consent-changed'))
+}
+
 let pixelLoaded = false
 
 function loadMetaPixel() {

@@ -1,7 +1,8 @@
 import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, ShieldCheck, Mail } from 'lucide-react'
 import { contact, leadForm as copy, phoneHref } from '@/data/content'
-import { getAttribution, getMetaBrowserIds, hasMarketingConsent, newEventId, trackEvent } from '@/lib/analytics'
+import { getAttribution, getMetaBrowserIds, grantMarketingConsent, hasMarketingConsent, newEventId, trackEvent } from '@/lib/analytics'
+import { hasMetaPixel } from '@/lib/config'
 import { cn } from '@/lib/utils'
 
 type Step = 1 | 2 | 3
@@ -131,6 +132,9 @@ function ChoiceGroup({
 export function LeadForm({ source, className }: { source: string; className?: string }) {
   const uid = useId()
   const [step, setStep] = useState<Step>(1)
+  // Shown only when consent has not already been given in the banner.
+  const [askConsent] = useState(() => hasMetaPixel && !hasMarketingConsent())
+  const [optIn, setOptIn] = useState(false)
   const [state, setState] = useState<LeadState>(initialState)
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<Status>('idle')
@@ -171,6 +175,7 @@ export function LeadForm({ source, className }: { source: string; className?: st
     if (Object.keys(errs).length) return
 
     setStatus('submitting')
+    if (askConsent && optIn) grantMarketingConsent()
     const eventId = newEventId('Lead')
     const payload = {
       ...state,
@@ -453,6 +458,21 @@ export function LeadForm({ source, className }: { source: string; className?: st
               <input tabIndex={-1} name="talio_hp_x" autoComplete="new-password" value={state.website} onChange={(e) => set('website', e.target.value)} />
             </label>
           </div>
+
+          {askConsent && (
+            <label className="flex items-start gap-2.5 rounded-md bg-brand-surface/60 p-3 text-xs leading-snug text-brand-copy">
+              <input
+                type="checkbox"
+                checked={optIn}
+                onChange={(e) => setOptIn(e.target.checked)}
+                className="mt-0.5 size-4 shrink-0 accent-brand-ink"
+              />
+              <span>
+                Ja, Talio må bruge cookies fra Meta til at måle, at min henvendelse kom via en annonce. (Valgfrit – I kan altid trække det tilbage i{' '}
+                <a href="/cookiepolitik" className="underline hover:text-brand-ink">cookiepolitikken</a>.)
+              </span>
+            </label>
+          )}
 
           <div className="mt-2 flex items-center justify-between gap-4">
             <button type="button" onClick={() => goTo(2)} className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-copy hover:text-brand-ink">

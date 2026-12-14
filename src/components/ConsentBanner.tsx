@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { cookieConsent } from '@/data/content'
 import { hasMetaPixel } from '@/lib/config'
@@ -25,6 +25,13 @@ function storeConsent(value: Exclude<ConsentState, null>) {
 
 export function CookieBanner() {
   const [consent, setConsent] = useState<ConsentState>(readStoredConsent)
+
+  // Consent can also be given in the lead form – hide the banner then.
+  useEffect(() => {
+    const sync = () => setConsent(readStoredConsent())
+    window.addEventListener('talio:cookie-consent-changed', sync)
+    return () => window.removeEventListener('talio:cookie-consent-changed', sync)
+  }, [])
 
   const accept = () => {
     storeConsent('accepted')

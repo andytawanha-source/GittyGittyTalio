@@ -327,7 +327,7 @@ export const notFound = {
 export const cookieConsent = {
   heading: 'Vi bruger cookies',
   body: 'Vi bruger kun nødvendige cookies til at få hjemmesiden til at fungere.',
-  bodyMarketing: 'Må vi bruge Meta Pixel til at måle vores annoncer? Afviser du, sendes intet til Meta.',
-  acceptLabel: 'Accepter',
-  rejectLabel: 'Afvis',
+  bodyMarketing: 'Må vi bruge Meta-cookies til at måle vores annoncer? Siger du nej, sendes intet til Meta.',
+  acceptLabel: 'Ja, det er fint',
+  rejectLabel: 'Nej tak',
 }
