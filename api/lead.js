@@ -210,7 +210,10 @@ export default async function handler(req, res) {
   body = body || {}
 
   // Honeypot: real users never fill this hidden field.
-  if (str(body.website, 200)) return res.status(200).json({ ok: true })
+  // Mobile autofill can occasionally fill it too, so a hit with otherwise
+  // valid contact details is still delivered, flagged as possible spam.
+  const honeypotHit = Boolean(str(body.website, 200))
+  if (honeypotHit) console.warn('lead honeypot filled', { source: str(body.source, 60) })
 
   const lead = {
     followUp: body.followUp === true,
@@ -326,7 +329,7 @@ export default async function handler(req, res) {
     ...trackingRows,
   ]
   const who = [lead.companyType, lead.companySize ? `${lead.companySize} ansatte` : ''].filter(Boolean).join(', ')
-  const subject = `🔔 Nyt lead: ${lead.services.join(' + ') || 'Gratis samtale'} – ${lead.name}${who ? ` (${who})` : ''}`
+  const subject = `${honeypotHit ? '⚠️ Mulig spam – ' : ''}🔔 Nyt lead: ${lead.services.join(' + ') || 'Gratis samtale'} – ${lead.name}${who ? ` (${who})` : ''}`
 
   try {
     await sendEmail(apiKey, {
@@ -345,7 +348,7 @@ export default async function handler(req, res) {
   // The lead is safely delivered. Confirmation + Meta run in parallel and
   // never turn a delivered lead into an error for the visitor.
   const tasks = []
-  if (process.env.LEAD_CONFIRM_DISABLED !== 'true') {
+  if (process.env.LEAD_CONFIRM_DISABLED !== 'true' && !honeypotHit) {
     const firstName = safeFirstName(lead.name)
     tasks.push(
       sendEmail(apiKey, {
@@ -358,7 +361,7 @@ export default async function handler(req, res) {
       }),
     )
   }
-  tasks.push(sendMetaLead(lead, req))
+  if (!honeypotHit) tasks.push(sendMetaLead(lead, req))
   const results = await Promise.allSettled(tasks)
   results.forEach((r) => r.status === 'rejected' && console.error('Post-lead task failed', r.reason))
 

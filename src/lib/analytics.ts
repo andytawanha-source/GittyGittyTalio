@@ -129,6 +129,10 @@ export type Attribution = Partial<Record<(typeof ATTRIBUTION_KEYS)[number] | 'la
 export function captureAttribution() {
   try {
     const params = new URLSearchParams(window.location.search)
+    // Ad platforms sometimes append parameters after the fragment
+    // (e.g. "/#lead?utm_source=facebook&fbclid=…") – read those too.
+    const hashQuery = window.location.hash.split('?')[1]
+    if (hashQuery) new URLSearchParams(hashQuery).forEach((v, k) => { if (!params.has(k)) params.set(k, v) })
     const found: Attribution = {}
     for (const key of ATTRIBUTION_KEYS) {
       const v = params.get(key)

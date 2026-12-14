@@ -30,7 +30,8 @@ function RouteEffects() {
       window.scrollTo(0, 0)
       return
     }
-    const id = decodeURIComponent(hash.slice(1))
+    // Meta can append URL parameters after the fragment ("#lead?utm_source=…").
+    const id = decodeURIComponent(hash.slice(1)).split(/[?&]/)[0]
     let tries = 0
     const tick = () => {
       const el = document.getElementById(id)
