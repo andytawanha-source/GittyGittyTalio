@@ -132,8 +132,15 @@ function ChoiceGroup({
 export function LeadForm({ source, className }: { source: string; className?: string }) {
   const uid = useId()
   const [step, setStep] = useState<Step>(1)
-  // Shown only when consent has not already been given in the banner.
-  const [askConsent] = useState(() => hasMetaPixel && !hasMarketingConsent())
+  // Only when the banner was never answered – a "Nej tak" is respected.
+  const [askConsent] = useState(() => {
+    if (!hasMetaPixel || hasMarketingConsent()) return false
+    try {
+      return window.localStorage.getItem('cookie_consent') === null
+    } catch {
+      return true
+    }
+  })
   const [optIn, setOptIn] = useState(false)
   const [state, setState] = useState<LeadState>(initialState)
   const [errors, setErrors] = useState<Errors>({})
