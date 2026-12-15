@@ -100,11 +100,11 @@ export function CookieBanner() {
         className="flex max-h-[94vh] w-full max-w-[600px] flex-col overflow-hidden rounded-lg bg-[#f3f4f6] text-brand-ink shadow-2xl"
       >
         <div className="overflow-y-auto px-5 pt-6 pb-4 sm:px-10 sm:pt-9 sm:pb-5">
-          <h2 id="cookie-title" className="font-heading text-2xl font-bold italic sm:text-[28px]">
+          <h2 id="cookie-title" className="font-heading text-xl font-bold italic sm:text-[28px]">
             Vi passer på dine data
           </h2>
           <div className="mt-3 space-y-3 text-[14px] leading-snug sm:space-y-4 sm:text-[15px] sm:leading-relaxed text-slate-700">
-            <p>Når du besøger talio.dk, placerer vi og vores samarbejdspartnere små cookies på din enhed.</p>
+            <p>Vi og vores samarbejdspartnere bruger cookies på talio.dk.</p>
             <div>
               <p>Cookies bruger vi til at:</p>
               <ol className="mt-1 list-inside list-decimal">
@@ -120,12 +120,11 @@ export function CookieBanner() {
             </div>
             {hasMetaPixel && (
               <p>
-                Du kan altid selv vælge, om du vil tillade marketing-cookies eller kun de nødvendige. Slå dem til eller fra nedenfor og tryk
-                "Gem indstillinger". Klikker du på "OK", tillader du dem alle.
+                Vælg selv nedenfor og tryk "Gem indstillinger". Klikker du på "OK", tillader du dem alle.
               </p>
             )}
           </div>
-          <div className="mt-4 flex flex-col items-start gap-1 text-sm">
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm sm:mt-4 sm:flex-col sm:items-start">
             <Link to="/cookiepolitik" onClick={() => setOpen(false)} className="font-semibold text-brand-ink underline">
               Om cookies
             </Link>
@@ -142,7 +141,7 @@ export function CookieBanner() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 bg-white px-6 py-5 sm:gap-4 sm:px-10">
+        <div className="grid grid-cols-2 gap-3 bg-white px-5 py-4 sm:gap-4 sm:px-10 sm:py-5">
           <button
             type="button"
             onClick={() => save(marketing ? 'accepted' : 'rejected')}
@@ -156,21 +155,21 @@ export function CookieBanner() {
         </div>
 
         <div className={`grid ${hasMetaPixel ? 'grid-cols-2' : 'grid-cols-1'} divide-x divide-slate-300 border-b border-slate-300 bg-[#f3f4f6]`}>
-          <div className="flex flex-col items-center gap-2 py-4">
+          <div className="flex flex-col items-center gap-1.5 py-3 sm:gap-2 sm:py-4">
             <span className="text-sm text-slate-700">Nødvendige</span>
             <Toggle checked disabled label="Nødvendige cookies (altid slået til)" />
           </div>
           {hasMetaPixel && (
-            <div className="flex flex-col items-center gap-2 py-4">
+            <div className="flex flex-col items-center gap-1.5 py-3 sm:gap-2 sm:py-4">
               <span className="text-sm text-slate-700">Marketing</span>
               <Toggle checked={marketing} onChange={setMarketing} label="Marketing-cookies" />
             </div>
           )}
         </div>
 
-        <div className="flex items-center justify-between bg-[#f3f4f6] px-6 py-4 sm:px-10">
-          <img src="/logo.svg" alt="Talio" className="h-9 w-auto" />
-          <span className="text-right text-[11px] text-slate-500">Talio ApS · CVR 46372867</span>
+        <div className="flex items-center justify-between bg-[#f3f4f6] px-5 py-3 sm:px-10 sm:py-4">
+          <img src="/logo.svg" alt="Talio" className="h-7 w-auto sm:h-9" />
+          <span className="hidden text-right text-[11px] text-slate-500 sm:inline">Talio ApS · CVR 46372867</span>
         </div>
       </div>
     </div>
