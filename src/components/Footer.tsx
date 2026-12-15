@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { openCookieSettings } from '@/components/ConsentBanner'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { socialPlatformIcon, socialPlatformLabel } from '@/lib/icons'
 import { footer as footerCopy, socialLinks, contact, phoneHref, bookingPath } from '@/data/content'
@@ -111,6 +112,11 @@ export function Footer() {
               </Link>
             </li>
           ))}
+          <li>
+            <button type="button" onClick={openCookieSettings} className="hover:text-white">
+              Cookie-indstillinger
+            </button>
+          </li>
         </ul>
       </div>
     </footer>
