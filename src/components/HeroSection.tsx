@@ -1,3 +1,4 @@
+import { CheckCircle2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { SectionBadge } from '@/components/shared/page-primitives'
 import { LeadForm } from '@/components/funnel/LeadForm'
@@ -62,8 +63,16 @@ export function HeroSection() {
             {hero.headingLine2}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">{hero.sub}</p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {hero.credentials.map((c) => (
+              <li key={c} className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white backdrop-blur-sm">
+                <CheckCircle2 className="size-4 text-emerald-400" aria-hidden="true" />
+                {c}
+              </li>
+            ))}
+          </ul>
 
-          <div className="mt-10 flex items-center gap-4">
+          <div className="mt-8 flex items-center gap-4">
             <div className="flex -space-x-3">
               {team.map((m) => (
                 <img

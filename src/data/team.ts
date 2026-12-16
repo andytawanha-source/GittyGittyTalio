@@ -19,7 +19,7 @@ export const team: TeamMember[] = [
     slug: 'alihassan',
     name: 'Ali Ul-Hassan',
     role: 'Indehaver & Revisor',
-    bio: 'Ali er stifter af Talio og har 5 års erfaring fra anerkendte revisionshuse, hvor han har arbejdet med en bred vifte af opgaver inden for regnskab, revision og økonomisk rådgivning. Han har opbygget en stærk faglig profil med fokus på at skabe struktur, overblik og værdi for virksomheder – både i den daglige drift og i mere komplekse problemstillinger. Med en kombination af teknisk indsigt og forretningsforståelse hjælper Ali virksomheder med at styrke deres beslutningsgrundlag og opbygge et solidt økonomisk fundament.',
+    bio: 'Ali er stifter af Talio og har 5 års erfaring fra anerkendte revisionshuse, bl.a. EY, hvor han har arbejdet med en bred vifte af opgaver inden for regnskab, revision og økonomisk rådgivning. Fra IT-konsulenthuset Columbus kender han desuden økonomisystemerne indefra. Han har opbygget en stærk faglig profil med fokus på at skabe struktur, overblik og værdi for virksomheder – både i den daglige drift og i mere komplekse problemstillinger. Med en kombination af teknisk indsigt og forretningsforståelse hjælper Ali virksomheder med at styrke deres beslutningsgrundlag og opbygge et solidt økonomisk fundament.',
     email: 'ah@talio.dk',
     linkedin: 'https://linkedin.com/talio',
     quote:

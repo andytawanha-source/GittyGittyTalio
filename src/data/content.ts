@@ -32,15 +32,16 @@ export const topBar = {
 }
 
 export const hero = {
-  eyebrow: 'Regnskab & rådgivning · København',
+  eyebrow: 'Revisor & bogholder · København',
   headingLine1: 'Vi skaber overblik',
   headingLine2: '– I skaber vækst.',
   heading: 'Vi skaber overblik – I skaber vækst.',
-  sub: 'Hos Talio handler det ikke kun om tal, men om at skabe værdi. Vi giver jer overblik, styring og rådgivning, så I kan træffe bedre beslutninger og vækste jeres forretning.',
+  sub: 'Jeres faste revisor med erfaring fra EY. Vi holder styr på bogføring, moms, løn og årsregnskab – korrekt og til tiden – så I trygt kan fokusere på forretningen.',
+  credentials: ['Erfaring fra EY', '15+ års samlet erfaring', 'Svar inden for 24 timer'],
   cta1: 'Book en gratis samtale',
   cta2: 'Se vores services',
-  trustTitle: '15+ års samlet revisionserfaring',
-  trustBody: 'Fast kontaktperson – ingen callcenter, ingen ventetid.',
+  trustTitle: 'Ali Ul-Hassan & Michelle Lauridsen',
+  trustBody: 'Jeres faste revisorer – ingen callcenter, ingen ventetid.',
   image:
     'https://cdn.sanity.io/images/mofuirr6/production/c3cda3f5dedb906ca4aac8b39e94729e28648ed3-1086x1448.png',
   imageAlt: 'Ali Ul-Hassan og Michelle Lauridsen fra Talio arbejder sammen ved en bærbar computer',
