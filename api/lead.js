@@ -118,7 +118,7 @@ function leadHtml(lead, time, deadline, trackingRows) {
 
 <h3 style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;margin:18px 0 4px">Om virksomheden</h3>
 <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%">
-${fact('Virksomhedstype', lead.companyType)}${fact('Antal ansatte', lead.companySize)}${fact('Økonomien i dag', lead.currentSetup)}${fact('Foretrukken samtale', lead.meetingType)}
+${fact('Virksomhed / CVR', lead.company)}${fact('Virksomhedstype', lead.companyType)}${fact('Antal ansatte', lead.companySize)}${fact('Økonomien i dag', lead.currentSetup)}${fact('Foretrukken samtale', lead.meetingType)}
 ${fact('Telefon', lead.phone)}${fact('E-mail', lead.email)}
 </table>
 ${

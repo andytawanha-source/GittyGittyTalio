@@ -360,6 +360,20 @@ export function LeadForm({ source, className }: { source: string; className?: st
             />
             <FieldError id={`${uid}-email-error`}>{errors.email}</FieldError>
           </div>
+          <div>
+            <label htmlFor={`${uid}-company`} className="mb-1.5 block text-sm font-semibold text-brand-ink">
+              Virksomhed eller CVR-nr. <span className="font-normal text-brand-copy">(valgfrit)</span>
+            </label>
+            <input
+              id={`${uid}-company`}
+              type="text"
+              autoComplete="organization"
+              placeholder="Fx Hansen ApS eller 12345678"
+              value={state.company}
+              onChange={(e) => set('company', e.target.value)}
+              className={inputClass}
+            />
+          </div>
           {/* Honeypot – hidden from people and assistive tech */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
             <label>
