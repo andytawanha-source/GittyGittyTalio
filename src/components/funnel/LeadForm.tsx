@@ -47,6 +47,7 @@ function validate(step: Step, s: LeadState): Errors {
     if (s.name.trim().length < 2) e.name = 'Skriv jeres fulde navn.'
     if (s.phone.replace(/[^\d]/g, '').length < 8) e.phone = 'Skriv et gyldigt telefonnummer.'
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim())) e.email = 'Skriv en gyldig e-mailadresse.'
+    if (s.company.trim().length < 2) e.company = 'Skriv virksomhedens navn eller CVR-nr.'
   }
   return e
 }
@@ -362,7 +363,7 @@ export function LeadForm({ source, className }: { source: string; className?: st
           </div>
           <div>
             <label htmlFor={`${uid}-company`} className="mb-1.5 block text-sm font-semibold text-brand-ink">
-              Virksomhed eller CVR-nr. <span className="font-normal text-brand-copy">(valgfrit)</span>
+              Virksomhedsnavn eller CVR-nr.
             </label>
             <input
               id={`${uid}-company`}
@@ -371,8 +372,11 @@ export function LeadForm({ source, className }: { source: string; className?: st
               placeholder="Fx Hansen ApS eller 12345678"
               value={state.company}
               onChange={(e) => set('company', e.target.value)}
+              aria-invalid={!!errors.company}
+              aria-describedby={errors.company ? `${uid}-company-error` : undefined}
               className={inputClass}
             />
+            <FieldError id={`${uid}-company-error`}>{errors.company}</FieldError>
           </div>
           {/* Honeypot – hidden from people and assistive tech */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
