@@ -252,7 +252,7 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.RESEND_API_KEY
   const from = process.env.LEAD_FROM_EMAIL
-  const to = process.env.LEAD_TO_EMAIL || 'info@talio.dk'
+  const to = process.env.LEAD_TO_EMAIL || 'revisor@talio.dk'
   if (!apiKey || !from) {
     return res.status(503).json({ ok: false, error: 'not_configured' })
   }
