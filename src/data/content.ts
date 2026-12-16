@@ -210,7 +210,7 @@ export const funnel = {
 export const leadForm = {
   step1Label: 'Hvad kan vi hjælpe jer med?',
   step2Label: 'Om jeres virksomhed',
-  step3Label: 'Hvordan kontakter vi jer?',
+  step3Label: 'Hvor kan vi ringe jer op?',
   services: ['Bogføring', 'Regnskab', 'Rådgivning', 'Lønadministration', 'Skattesag', 'Skift af revisor'],
   companyTypeLabel: 'Hvilken type virksomhed?',
   companyTypes: ['Enkeltmandsvirksomhed', 'ApS / A/S', 'Holdingselskab', 'Under opstart'],

@@ -43,10 +43,6 @@ type Errors = Partial<Record<keyof LeadState, string>>
 function validate(step: Step, s: LeadState): Errors {
   const e: Errors = {}
   if (step === 1 && s.services.length === 0) e.services = 'Vælg mindst én ydelse.'
-  if (step === 2) {
-    if (!s.companyType) e.companyType = 'Vælg virksomhedstype.'
-    if (!s.companySize) e.companySize = 'Vælg antal ansatte.'
-  }
   if (step === 3) {
     if (s.name.trim().length < 2) e.name = 'Skriv jeres fulde navn.'
     if (s.phone.replace(/[^\d]/g, '').length < 8) e.phone = 'Skriv et gyldigt telefonnummer.'
@@ -161,7 +157,7 @@ export function LeadForm({ source, className }: { source: string; className?: st
     setErrors(errs)
     if (Object.keys(errs).length) return
     trackEvent('FormStepComplete', { form: source, step })
-    goTo((step + 1) as Step)
+    goTo(3)
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -235,20 +231,20 @@ export function LeadForm({ source, className }: { source: string; className?: st
     )
   }
 
-  const progress = (step / 3) * 100
+  const progress = step === 1 ? 50 : 100
   const headingId = `${uid}-heading`
 
   return (
     <div className={cn('rounded-xl bg-white p-6 shadow-sm sm:p-8', className)}>
       {/* Progress */}
       <div className="mb-6">
-        <div className="mb-3 grid grid-cols-3 gap-2" aria-hidden="true">
-          {[1, 2, 3].map((n) => (
+        <div className="mb-3 grid grid-cols-2 gap-2" aria-hidden="true">
+          {[1, 3].map((n) => (
             <span key={n} className={cn('h-1 rounded-full', n <= step ? 'bg-brand-ink' : 'bg-brand-border')} />
           ))}
         </div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-copy">
-          Trin {step} af 3 · {stepShort[step]}
+          Trin {step === 1 ? 1 : 2} af 2 · {stepShort[step]}
         </p>
         <div className="sr-only" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} aria-label="Formularens fremskridt" />
       </div>
@@ -299,46 +295,6 @@ export function LeadForm({ source, className }: { source: string; className?: st
             <FieldError id={`${uid}-services-error`}>{errors.services}</FieldError>
           </fieldset>
           <div className="mt-6 flex justify-end">
-            <button type="submit" className="inline-flex items-center gap-2 rounded-md bg-brand-ink px-6 py-3 text-sm font-semibold text-white hover:bg-brand-navy">
-              {copy.next}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </button>
-          </div>
-        </form>
-      )}
-
-      {step === 2 && (
-        <form onSubmit={handleNext} noValidate aria-labelledby={headingId} className="flex flex-col gap-6">
-          <ChoiceGroup
-            legend={copy.companyTypeLabel}
-            options={copy.companyTypes}
-            value={state.companyType}
-            onChange={(v) => set('companyType', v)}
-            name={`${uid}-companyType`}
-            error={errors.companyType}
-          />
-          <ChoiceGroup
-            legend={copy.companySizeLabel}
-            options={copy.companySizes}
-            value={state.companySize}
-            onChange={(v) => set('companySize', v)}
-            name={`${uid}-companySize`}
-            error={errors.companySize}
-            columns={4}
-          />
-          <ChoiceGroup
-            legend={`${copy.currentSetupLabel} (valgfrit)`}
-            options={copy.currentSetups}
-            value={state.currentSetup}
-            onChange={(v) => set('currentSetup', v)}
-            name={`${uid}-currentSetup`}
-            columns={3}
-          />
-          <div className="flex items-center justify-between">
-            <button type="button" onClick={() => goTo(1)} className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-copy hover:text-brand-ink">
-              <ArrowLeft className="size-4" aria-hidden="true" />
-              {copy.back}
-            </button>
             <button type="submit" className="inline-flex items-center gap-2 rounded-md bg-brand-ink px-6 py-3 text-sm font-semibold text-white hover:bg-brand-navy">
               {copy.next}
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -404,48 +360,6 @@ export function LeadForm({ source, className }: { source: string; className?: st
             />
             <FieldError id={`${uid}-email-error`}>{errors.email}</FieldError>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor={`${uid}-company`} className="mb-1.5 block text-sm font-semibold text-brand-ink">
-                Virksomhed <span className="font-normal text-brand-copy">(valgfrit)</span>
-              </label>
-              <input
-                id={`${uid}-company`}
-                type="text"
-                autoComplete="organization"
-                value={state.company}
-                onChange={(e) => set('company', e.target.value)}
-                className={inputClass}
-              />
-            </div>
-            <div>
-              <label htmlFor={`${uid}-meeting`} className="mb-1.5 block text-sm font-semibold text-brand-ink">
-                Foretrukken samtale
-              </label>
-              <select
-                id={`${uid}-meeting`}
-                value={state.meetingType}
-                onChange={(e) => set('meetingType', e.target.value)}
-                className={inputClass}
-              >
-                {copy.meetingTypes.map((m) => (
-                  <option key={m}>{m}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-          <div>
-            <label htmlFor={`${uid}-message`} className="mb-1.5 block text-sm font-semibold text-brand-ink">
-              {copy.messageLabel}
-            </label>
-            <textarea
-              id={`${uid}-message`}
-              rows={3}
-              value={state.message}
-              onChange={(e) => set('message', e.target.value)}
-              className={inputClass}
-            />
-          </div>
           {/* Honeypot – hidden from people and assistive tech */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
             <label>
@@ -455,7 +369,7 @@ export function LeadForm({ source, className }: { source: string; className?: st
           </div>
 
           <div className="mt-2 flex items-center justify-between gap-4">
-            <button type="button" onClick={() => goTo(2)} className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-copy hover:text-brand-ink">
+            <button type="button" onClick={() => goTo(1)} className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-copy hover:text-brand-ink">
               <ArrowLeft className="size-4" aria-hidden="true" />
               {copy.back}
             </button>
