@@ -30,15 +30,16 @@ export function KeyFigures() {
             {systems.items.map((name) => (
               <li
                 key={name}
-                className="flex items-center gap-2.5 rounded-lg border border-brand-border bg-white px-5 py-3 font-heading text-base font-semibold text-brand-ink"
+                className="flex h-16 w-40 items-center justify-center rounded-lg border border-brand-border bg-white px-6"
               >
-                <span
-                  aria-hidden="true"
-                  className="flex size-6 items-center justify-center rounded bg-brand-ink text-[11px] font-bold uppercase text-white"
-                >
-                  {name[0]}
-                </span>
-                {name}
+                <img
+                  src={`/logos/${name.toLowerCase()}.svg`}
+                  alt={name}
+                  width={120}
+                  height={28}
+                  loading="lazy"
+                  className="h-7 w-auto max-w-[7.5rem] object-contain"
+                />
               </li>
             ))}
           </ul>

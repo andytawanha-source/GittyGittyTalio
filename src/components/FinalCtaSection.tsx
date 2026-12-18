@@ -1,5 +1,6 @@
 import { Mail, Phone, MapPin } from 'lucide-react'
 import { LeadForm } from '@/components/funnel/LeadForm'
+import { OfficeMap } from '@/components/OfficeMap'
 import { contact, finalCta, phoneHref } from '@/data/content'
 import { trackEvent } from '@/lib/analytics'
 
@@ -45,6 +46,7 @@ export function FinalCtaSection({ source = 'home_contact', id = 'kontakt' }: { s
               </li>
             ))}
           </ul>
+          <OfficeMap />
         </div>
 
         <div className="lg:col-span-7">

@@ -54,15 +54,15 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0D2042]/80 via-[#0D2042]/30 to-transparent" />
       </div>
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-16 pt-10 sm:px-6 md:pt-16 lg:min-h-[86vh] lg:grid-cols-12 lg:gap-16 lg:px-8 lg:pb-20 lg:pt-16">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-12 pt-10 sm:px-6 md:pt-12 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-14">
         <div className="lg:col-span-7">
-          <SectionBadge className="mb-6 text-white/75">{hero.eyebrow}</SectionBadge>
-          <h1 className="font-heading text-[2.6rem] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.25rem]">
+          <SectionBadge className="mb-5 text-white/75">{hero.eyebrow}</SectionBadge>
+          <h1 className="font-heading text-[2.4rem] font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
             {hero.headingLine1}
             <br />
             {hero.headingLine2}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">{hero.sub}</p>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{hero.sub}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {hero.credentials.map((c) => (
               <li key={c} className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[13px] font-semibold text-white backdrop-blur-sm">
