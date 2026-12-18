@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { openCookieSettings } from '@/components/ConsentBanner'
+import { CallbackSection } from '@/components/CallbackSection'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { socialPlatformIcon, socialPlatformLabel } from '@/lib/icons'
 import { footer as footerCopy, socialLinks, contact, phoneHref, bookingPath } from '@/data/content'
@@ -24,6 +25,8 @@ export function Footer() {
   ]
 
   return (
+    <>
+    <CallbackSection />
     <footer className="border-t border-white/10 bg-brand-navy pt-16 text-white lg:pt-20">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-4">
@@ -120,5 +123,6 @@ export function Footer() {
         </ul>
       </div>
     </footer>
+    </>
   )
 }
