@@ -16,6 +16,8 @@ import { Terms } from '@/pages/Terms'
 import { Cookies } from '@/pages/Cookies'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { BookSamtale } from '@/pages/BookSamtale'
+import { AdLanding } from '@/pages/AdLanding'
+import { Analytics } from '@vercel/analytics/react'
 import { trackPageView } from '@/lib/analytics'
 import { setDefaultHead } from '@/lib/seo'
 
@@ -26,15 +28,12 @@ function RouteEffects() {
     trackPageView(pathname)
   }, [pathname])
   useEffect(() => {
-    // Visitors from an ad (utm_source / fbclid in the URL) land directly on
-    // the lead form, so the ad link itself needs no "#lead".
-    const fromAd = /[?&](utm_source|fbclid)=/.test(window.location.search)
-    if (!hash && !(fromAd && pathname === '/')) {
+    if (!hash) {
       window.scrollTo(0, 0)
       return
     }
     // Meta can append URL parameters after the fragment ("#lead?utm_source=…").
-    const id = hash ? decodeURIComponent(hash.slice(1)).split(/[?&]/)[0] : 'lead'
+    const id = decodeURIComponent(hash.slice(1)).split(/[?&]/)[0]
     let tries = 0
     const tick = () => {
       const el = document.getElementById(id)
@@ -47,10 +46,12 @@ function RouteEffects() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  const bare = pathname === '/start'
   return (
     <>
       <RouteEffects />
-      <Navbar />
+      {!bare && <Navbar />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Services />} />
@@ -61,14 +62,16 @@ export default function App() {
         <Route path="/blog" element={<Blog />} />
         <Route path="/kontakt" element={<Contact />} />
         <Route path="/book-samtale" element={<BookSamtale />} />
+        <Route path="/start" element={<AdLanding />} />
         <Route path="/privatlivspolitik" element={<Privacy />} />
         <Route path="/handelsbetingelser" element={<Terms />} />
         <Route path="/cookiepolitik" element={<Cookies />} />
         <Route path="/404" element={<NotFoundPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-      <Footer />
+      {!bare && <Footer />}
       <CookieBanner />
+      <Analytics />
     </>
   )
 }

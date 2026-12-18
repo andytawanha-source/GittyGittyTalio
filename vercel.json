@@ -11,7 +11,7 @@
     { "source": "/services", "destination": "/index.html" },
     { "source": "/services/:slug(bogfoering|regnskab|raadgivning|lonadministration|skattesager|bogholder-til-haandvaerkere)", "destination": "/index.html" },
     { "source": "/team/:slug(alihassan|michellelauridsen)", "destination": "/index.html" },
-    { "source": "/:page(om-os|blog|kontakt|book-samtale|tak|privatlivspolitik|handelsbetingelser|cookiepolitik)", "destination": "/index.html" }
+    { "source": "/:page(om-os|blog|kontakt|book-samtale|start|tak|privatlivspolitik|handelsbetingelser|cookiepolitik)", "destination": "/index.html" }
   ],
   "headers": [
     {
@@ -23,7 +23,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
     },
     {
-      "source": "/tak",
+      "source": "/:p(tak|start)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ]

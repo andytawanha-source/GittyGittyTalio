@@ -4,10 +4,9 @@ import { ExternalLink } from 'lucide-react'
 import { hasMetaPixel } from '@/lib/config'
 
 // ---------------------------------------------------------------------------
-// Consent dialog in the style of a Danish CMP (Cookie Information / luxplus):
-// centred modal, friendly copy with a numbered list of purposes, two equally
-// large buttons ("Gem indstillinger" / "OK") and the category toggles in a row
-// underneath. "Gem indstillinger" with Marketing off = refuse in one click.
+// Consent bar at the bottom of the screen. It does not block the page, so ad
+// visitors see the offer first. "Kun nødvendige" and "Tillad alle" are equally
+// prominent; "Tilpas" shows the category toggles.
 // Reopened from the footer ("Cookie-indstillinger").
 // Stored as localStorage.cookie_consent = 'accepted' | 'rejected'.
 // ---------------------------------------------------------------------------
@@ -62,10 +61,12 @@ export function CookieBanner() {
   const [consent, setConsent] = useState<ConsentState>(readStoredConsent)
   const [open, setOpen] = useState(() => readStoredConsent() === null)
   const [marketing, setMarketing] = useState(() => readStoredConsent() === 'accepted')
+  const [expanded, setExpanded] = useState(false)
 
   useEffect(() => {
     const reopen = () => {
       setMarketing(readStoredConsent() === 'accepted')
+      setExpanded(true)
       setOpen(true)
     }
     const sync = () => setConsent(readStoredConsent())
@@ -89,87 +90,78 @@ export function CookieBanner() {
 
   if (!open) return null
 
-  const btn = 'w-full rounded-md px-3 py-3.5 text-[13px] font-bold uppercase tracking-wide transition-colors sm:text-sm'
+  const btn = 'w-full rounded-md px-3 py-3 text-sm font-semibold transition-colors'
 
+  // Non-blocking bottom bar: the page stays visible and usable behind it.
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/55 p-3 sm:p-6">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex justify-center p-2 sm:p-4">
       <div
         role="dialog"
-        aria-modal="true"
+        aria-modal="false"
         aria-labelledby="cookie-title"
-        className="flex max-h-[94vh] w-full max-w-[600px] flex-col overflow-hidden rounded-lg bg-[#f3f4f6] text-brand-ink shadow-2xl"
+        className="pointer-events-auto w-full max-w-3xl rounded-xl border border-slate-200 bg-white text-brand-ink shadow-[0_-10px_40px_-10px_rgba(4,14,30,0.35)]"
       >
-        <div className="overflow-y-auto px-5 pt-6 pb-4 sm:px-10 sm:pt-9 sm:pb-5">
-          <h2 id="cookie-title" className="font-heading text-xl font-bold italic sm:text-[28px]">
+        <div className="px-4 pt-4 pb-3 sm:px-6 sm:pt-5">
+          <h2 id="cookie-title" className="font-heading text-base font-bold sm:text-lg">
             Vi passer på dine data
           </h2>
-          <div className="mt-3 space-y-3 text-[14px] leading-snug sm:space-y-4 sm:text-[15px] sm:leading-relaxed text-slate-700">
-            <p>Vi og vores samarbejdspartnere bruger cookies på talio.dk.</p>
-            <div>
-              <p>Cookies bruger vi til at:</p>
-              <ol className="mt-1 list-inside list-decimal">
-                <li>
-                  Sikre at siden <strong>fungerer</strong> (Nødvendige)
-                </li>
-                {hasMetaPixel && (
-                  <li>
-                    Måle hvilke af vores <strong>annoncer der virker</strong> (Marketing)
-                  </li>
-                )}
-              </ol>
-            </div>
-            {hasMetaPixel && (
-              <p>
-                Vælg selv nedenfor og tryk "Gem indstillinger". Klikker du på "OK", tillader du dem alle.
-              </p>
-            )}
-          </div>
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm sm:mt-4 sm:flex-col sm:items-start">
-            <Link to="/cookiepolitik" onClick={() => setOpen(false)} className="font-semibold text-brand-ink underline">
+          <p className="mt-1 text-[13px] leading-snug text-slate-600 sm:text-sm">
+            Vi bruger nødvendige cookies, så siden virker{hasMetaPixel ? ', og – hvis du tillader det – marketing-cookies til at måle, hvilke af vores annoncer der virker' : ''}.{' '}
+            <Link to="/cookiepolitik" onClick={() => setOpen(false)} className="font-semibold underline">
               Om cookies
             </Link>
             {hasMetaPixel && (
-              <a
-                href="https://www.facebook.com/privacy/policy/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-brand-ink underline"
-              >
-                Metas privatlivspolitik <ExternalLink className="size-3.5" aria-hidden="true" />
-              </a>
+              <>
+                {' · '}
+                <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 font-semibold underline">
+                  Metas privatlivspolitik <ExternalLink className="size-3" aria-hidden="true" />
+                </a>
+              </>
             )}
-          </div>
-        </div>
+          </p>
 
-        <div className="grid grid-cols-2 gap-3 bg-white px-5 py-4 sm:gap-4 sm:px-10 sm:py-5">
-          <button
-            type="button"
-            onClick={() => save(marketing ? 'accepted' : 'rejected')}
-            className={`${btn} border border-slate-300 bg-white text-brand-ink hover:bg-slate-50`}
-          >
-            Gem indstillinger
-          </button>
-          <button type="button" onClick={() => save('accepted')} className={`${btn} bg-brand-ink text-white hover:bg-brand-navy`}>
-            OK
-          </button>
-        </div>
-
-        <div className={`grid ${hasMetaPixel ? 'grid-cols-2' : 'grid-cols-1'} divide-x divide-slate-300 border-b border-slate-300 bg-[#f3f4f6]`}>
-          <div className="flex flex-col items-center gap-1.5 py-3 sm:gap-2 sm:py-4">
-            <span className="text-sm text-slate-700">Nødvendige</span>
-            <Toggle checked disabled label="Nødvendige cookies (altid slået til)" />
-          </div>
-          {hasMetaPixel && (
-            <div className="flex flex-col items-center gap-1.5 py-3 sm:gap-2 sm:py-4">
-              <span className="text-sm text-slate-700">Marketing</span>
-              <Toggle checked={marketing} onChange={setMarketing} label="Marketing-cookies" />
+          {expanded && (
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2">
+                <span className="text-sm">Nødvendige</span>
+                <Toggle checked disabled label="Nødvendige cookies (altid slået til)" />
+              </div>
+              {hasMetaPixel && (
+                <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2">
+                  <span className="text-sm">Marketing</span>
+                  <Toggle checked={marketing} onChange={setMarketing} label="Marketing-cookies" />
+                </div>
+              )}
             </div>
           )}
         </div>
 
-        <div className="flex items-center justify-between bg-[#f3f4f6] px-5 py-3 sm:px-10 sm:py-4">
-          <img src="/logo.svg" alt="Talio" className="h-7 w-auto sm:h-9" />
-          <span className="hidden text-right text-[11px] text-slate-500 sm:inline">Talio ApS · CVR 46372867</span>
+        <div className="grid grid-cols-2 gap-2 border-t border-slate-100 px-4 py-3 sm:grid-cols-3 sm:px-6">
+          {expanded ? (
+            <button
+              type="button"
+              onClick={() => save(marketing ? 'accepted' : 'rejected')}
+              className={`${btn} col-span-1 border border-slate-300 bg-white hover:bg-slate-50`}
+            >
+              Gem valg
+            </button>
+          ) : (
+            <button type="button" onClick={() => save('rejected')} className={`${btn} border border-slate-300 bg-white hover:bg-slate-50`}>
+              Kun nødvendige
+            </button>
+          )}
+          <button type="button" onClick={() => save('accepted')} className={`${btn} bg-brand-ink text-white hover:bg-brand-navy`}>
+            Tillad alle
+          </button>
+          {!expanded && (
+            <button
+              type="button"
+              onClick={() => setExpanded(true)}
+              className="col-span-2 py-1 text-xs font-semibold text-slate-500 underline sm:col-span-1 sm:py-3 sm:text-sm"
+            >
+              Tilpas
+            </button>
+          )}
         </div>
       </div>
     </div>
