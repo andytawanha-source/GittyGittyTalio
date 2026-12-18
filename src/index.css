@@ -148,3 +148,22 @@
 @media (prefers-reduced-motion: reduce) {
   .talio-marquee { animation: none; }
 }
+
+/* Mobil: ingen vandret scroll, og lange danske ord brydes i stedet for at stikke ud */
+html,
+body {
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+@media (max-width: 400px) {
+  h1 {
+    font-size: min(2.25rem, 10.5vw) !important;
+  }
+}

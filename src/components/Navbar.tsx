@@ -9,23 +9,29 @@ import { trackEvent } from '@/lib/analytics'
 
 const linkBase = 'text-sm font-medium transition-colors duration-200'
 
-function navLinkClass({ isActive }: { isActive: boolean }) {
-  return cn(
-    linkBase,
-    'relative py-1',
-    isActive
-      ? 'text-brand-ink after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:bg-brand-ink'
-      : 'text-brand-ink/65 hover:text-brand-ink',
-  )
+function makeNavLinkClass(dark: boolean) {
+  return ({ isActive }: { isActive: boolean }) =>
+    cn(
+      linkBase,
+      'relative py-1',
+      dark
+        ? isActive
+          ? 'text-white after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:bg-white'
+          : 'text-white/75 hover:text-white'
+        : isActive
+          ? 'text-brand-ink after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:bg-brand-ink'
+          : 'text-brand-ink/65 hover:text-brand-ink',
+    )
 }
 
-function BookingButton({ className, placement, short }: { className?: string; placement: string; short?: boolean }) {
+function BookingButton({ className, placement, short, dark }: { className?: string; placement: string; short?: boolean; dark?: boolean }) {
   return (
     <Link
       to={bookingPath}
       onClick={() => trackEvent('CTAClick', { placement })}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-md bg-brand-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy',
+        'inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors',
+        dark ? 'bg-emerald-300 text-brand-ink hover:bg-emerald-200' : 'bg-brand-ink text-white hover:bg-brand-navy',
         className,
       )}
     >
@@ -77,6 +83,9 @@ export function Navbar() {
   }, [mobileOpen])
 
   const servicesActive = location.pathname.startsWith('/services')
+  // On the home page the header blends into the dark hero until you scroll.
+  const dark = location.pathname === '/' && !scrolled && !mobileOpen
+  const navLinkClass = makeNavLinkClass(dark)
   const onPhoneClick = (placement: string) => trackEvent('PhoneClick', { placement })
 
   return (
@@ -107,13 +116,17 @@ export function Navbar() {
 
       <header
         className={cn(
-          'sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur transition-shadow duration-300',
-          scrolled ? 'border-brand-border shadow-[0_1px_12px_rgba(11,31,58,0.06)]' : 'border-transparent',
+          'sticky top-0 z-50 w-full border-b backdrop-blur transition-colors duration-300',
+          dark
+            ? 'border-white/10 bg-brand-navy'
+            : scrolled
+              ? 'border-brand-border bg-white/95 shadow-[0_1px_12px_rgba(11,31,58,0.06)]'
+              : 'border-transparent bg-white/95',
         )}
       >
         <nav aria-label="Hovedmenu" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 lg:h-[72px] lg:px-8">
           <Link to="/" className="flex shrink-0 items-center" aria-label="Talio – til forsiden">
-            <img src="/logo.svg" alt="Talio" width={120} height={40} className="h-9 w-auto lg:h-10" />
+            <img src="/logo.svg" alt="Talio" width={120} height={40} className={cn('h-9 w-auto lg:h-10', dark && 'brightness-0 invert')} />
           </Link>
 
           {/* Desktop links */}
@@ -131,7 +144,9 @@ export function Navbar() {
                 className={cn(
                   linkBase,
                   'flex items-center gap-1 py-1',
-                  servicesActive ? 'text-brand-ink' : 'text-brand-ink/65 hover:text-brand-ink',
+                  dark
+                    ? servicesActive ? 'text-white' : 'text-white/75 hover:text-white'
+                    : servicesActive ? 'text-brand-ink' : 'text-brand-ink/65 hover:text-brand-ink',
                 )}
               >
                 {navCopy.services}
@@ -190,20 +205,20 @@ export function Navbar() {
             <a
               href={phoneHref}
               onClick={() => onPhoneClick('header')}
-              className="flex items-center gap-2 text-sm font-medium text-brand-ink hover:underline"
+              className={cn('flex items-center gap-2 text-sm font-medium hover:underline', dark ? 'text-white' : 'text-brand-ink')}
             >
               <Phone className="size-4" aria-hidden="true" />
               {contact.phone}
             </a>
-            <BookingButton placement="header" />
+            <BookingButton placement="header" dark={dark} />
           </div>
 
           {/* Mobile: compact CTA + menu toggle */}
           <div className="flex items-center gap-2 lg:hidden">
-            <BookingButton short placement="header_mobile" className="whitespace-nowrap px-3 py-2 text-[13px] max-[339px]:hidden" />
+            <BookingButton short dark={dark} placement="header_mobile" className="whitespace-nowrap px-3 py-2 text-[13px] max-[339px]:hidden" />
             <button
               type="button"
-              className="rounded-md p-2 text-brand-ink hover:bg-brand-surface"
+              className={cn('rounded-md p-2', dark ? 'text-white hover:bg-white/10' : 'text-brand-ink hover:bg-brand-surface')}
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? 'Luk menu' : 'Åbn menu'}
               aria-expanded={mobileOpen}
