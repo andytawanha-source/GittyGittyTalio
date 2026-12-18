@@ -37,7 +37,7 @@ export const hero = {
   headingLine2: '– I skaber vækst.',
   heading: 'Vi skaber overblik – I skaber vækst.',
   sub: 'Jeres faste revisor med erfaring fra EY. Vi holder styr på bogføring, moms, løn og årsregnskab – korrekt og til tiden – så I trygt kan fokusere på forretningen.',
-  credentials: ['Erfaring fra EY', '15+ års samlet erfaring', 'Svar inden for 24 timer'],
+  credentials: ['Erfaring fra EY', '15+ års erfaring', 'Svar inden 24 t.'],
   cta1: 'Book en gratis samtale',
   cta2: 'Se vores services',
   trustTitle: 'Ali Ul-Hassan & Michelle Lauridsen',

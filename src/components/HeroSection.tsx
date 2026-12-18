@@ -65,8 +65,8 @@ export function HeroSection() {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">{hero.sub}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {hero.credentials.map((c) => (
-              <li key={c} className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white backdrop-blur-sm">
-                <CheckCircle2 className="size-4 text-emerald-400" aria-hidden="true" />
+              <li key={c} className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[13px] font-semibold text-white backdrop-blur-sm">
+                <CheckCircle2 className="size-3.5 text-emerald-400" aria-hidden="true" />
                 {c}
               </li>
             ))}
