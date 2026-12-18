@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { useLocation } from 'react-router-dom'
-import { CheckCircle2, Loader2, Send } from 'lucide-react'
+import { Building2, Check, CheckCircle2, Clock, Loader2, Mail, Phone, Send, ShieldCheck, User } from 'lucide-react'
 import { contact, phoneHref } from '@/data/content'
+import { team } from '@/data/team'
+import { sanityImg } from '@/lib/image'
 import { getAttribution, getMetaBrowserIds, hasMarketingConsent, newEventId, trackEvent } from '@/lib/analytics'
 
 const SOURCE = 'footer_callback'
@@ -19,7 +21,9 @@ function validate(f: Fields) {
 }
 
 const input =
-  'w-full rounded-md border bg-white px-4 py-3.5 text-[15px] text-brand-ink placeholder:text-slate-400 outline-none transition focus:border-brand-ink focus:ring-2 focus:ring-brand-ink/10'
+  'w-full rounded-lg border bg-slate-50 py-3.5 pl-11 pr-4 text-[15px] text-brand-ink placeholder:text-slate-400 outline-none transition focus:border-brand-ink focus:bg-white focus:ring-4 focus:ring-brand-ink/5'
+
+const PERKS = ['Gratis og uforpligtende', 'Svar inden for 24 timer', 'Fast kontaktperson – ingen callcenter']
 
 /** "Bliv ringet op" – short callback form at the top of the footer. */
 export function CallbackSection() {
@@ -80,65 +84,148 @@ export function CallbackSection() {
     errors[k] ? <p className="mt-1 text-left text-xs font-medium text-red-600">{errors[k]}</p> : null
   const border = (k: keyof Fields) => (errors[k] ? 'border-red-400' : 'border-slate-200')
 
-  return (
-    <section aria-labelledby="callback-heading" className="bg-[#f2f3f1] py-16 lg:py-24">
-      <div className="mx-auto max-w-5xl px-5 sm:px-6">
-        <h2 id="callback-heading" className="text-center font-heading text-3xl font-bold tracking-tight text-brand-ink sm:text-5xl">
-          Bliv ringet op. Så hjælper vi dig videre.
-        </h2>
+  const field = (k: keyof Fields, label: string, Icon: typeof User, type = 'text', auto?: string) => (
+    <div>
+      <label className="relative block">
+        <span className="sr-only">{label}</span>
+        <Icon className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+        <input
+          aria-label={label}
+          placeholder={label}
+          type={type}
+          autoComplete={auto}
+          value={f[k]}
+          onChange={set(k)}
+          className={`${input} ${border(k)}`}
+        />
+      </label>
+      {err(k)}
+    </div>
+  )
 
-        {status === 'ok' ? (
-          <div role="status" className="mx-auto mt-10 max-w-xl rounded-xl bg-white p-8 text-center shadow-sm">
-            <CheckCircle2 className="mx-auto size-10 text-emerald-600" aria-hidden="true" />
-            <p className="mt-3 font-heading text-xl font-bold text-brand-ink">Tak! Vi ringer dig op inden for 24 timer.</p>
-            <p className="mt-1 text-brand-copy">På hverdage typisk samme dag.</p>
+  return (
+    <section aria-labelledby="callback-heading" className="bg-brand-surface py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="grid overflow-hidden rounded-3xl bg-white shadow-[0_40px_80px_-40px_rgba(4,14,30,0.45)] ring-1 ring-brand-border lg:grid-cols-5">
+          {/* Left: who calls you */}
+          <div className="relative isolate overflow-hidden bg-brand-navy p-8 text-white sm:p-10 lg:col-span-2">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 opacity-90"
+              style={{
+                background:
+                  'radial-gradient(500px 320px at 100% 0%, rgba(52,211,153,0.22), transparent 60%), radial-gradient(420px 300px at 0% 100%, rgba(242,181,68,0.14), transparent 60%)',
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -right-24 -bottom-24 -z-10 size-72 rounded-full border border-white/10"
+            />
+            <div aria-hidden="true" className="absolute -right-10 -bottom-10 -z-10 size-44 rounded-full border border-white/10" />
+
+            <div className="flex -space-x-3">
+              {team.map((m) => (
+                <img
+                  key={m.slug}
+                  src={sanityImg(m.photo, 128)}
+                  alt={m.name}
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  className="size-14 rounded-full border-2 border-brand-navy object-cover object-top"
+                />
+              ))}
+              <span className="flex size-14 items-center justify-center rounded-full border-2 border-brand-navy bg-emerald-400 text-brand-ink">
+                <Phone className="size-5" aria-hidden="true" />
+              </span>
+            </div>
+
+            <h2 id="callback-heading" className="mt-7 font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+              Bliv ringet op. <span className="text-emerald-300">Så hjælper vi dig videre.</span>
+            </h2>
+            <p className="mt-3 text-white/70">Skriv dit nummer, så ringer en af vores revisorer dig op.</p>
+
+            <ul className="mt-7 space-y-3">
+              {PERKS.map((p) => (
+                <li key={p} className="flex items-center gap-3 text-[15px] font-medium">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
+                    <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
+                  </span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-9 border-t border-white/15 pt-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/50">Eller ring direkte</p>
+              <a
+                href={phoneHref}
+                onClick={() => trackEvent('PhoneClick', { placement: SOURCE })}
+                className="mt-1 block font-heading text-2xl font-bold hover:text-emerald-300"
+              >
+                {contact.phone}
+              </a>
+              <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-white/60">
+                <Clock className="size-3.5" aria-hidden="true" /> Man–fre kl. 08–16
+              </p>
+            </div>
           </div>
-        ) : (
-          <form onSubmit={submit} noValidate className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_200px]">
-            <div className="space-y-3">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <input aria-label="Navn" placeholder="Navn" autoComplete="name" value={f.name} onChange={set('name')} className={`${input} ${border('name')}`} />
-                  {err('name')}
-                </div>
-                <div>
-                  <input aria-label="Telefonnummer" placeholder="Telefonnummer" type="tel" autoComplete="tel" value={f.phone} onChange={set('phone')} className={`${input} ${border('phone')}`} />
-                  {err('phone')}
-                </div>
-                <div>
-                  <input aria-label="E-mail" placeholder="E-mail" type="email" autoComplete="email" value={f.email} onChange={set('email')} className={`${input} ${border('email')}`} />
-                  {err('email')}
-                </div>
-                <div>
-                  <input aria-label="Virksomhedsnavn eller CVR-nr." placeholder="Virksomhedsnavn eller CVR-nr." autoComplete="organization" value={f.company} onChange={set('company')} className={`${input} ${border('company')}`} />
-                  {err('company')}
-                </div>
+
+          {/* Right: the form */}
+          <div className="p-6 sm:p-10 lg:col-span-3">
+            {status === 'ok' ? (
+              <div role="status" className="flex h-full flex-col items-center justify-center py-10 text-center">
+                <span className="flex size-16 items-center justify-center rounded-full bg-emerald-50">
+                  <CheckCircle2 className="size-9 text-emerald-600" aria-hidden="true" />
+                </span>
+                <p className="mt-5 font-heading text-2xl font-bold text-brand-ink">Tak! Vi ringer dig op inden for 24 timer.</p>
+                <p className="mt-2 text-brand-copy">På hverdage typisk samme dag.</p>
               </div>
-              <textarea aria-label="Besked (valgfrit)" placeholder="Besked (valgfrit)" rows={3} value={f.message} onChange={set('message')} className={`${input} border-slate-200 resize-y`} />
-              {/* Honeypot – hidden from people */}
-              <input type="text" name="talio_cb_x" tabIndex={-1} autoComplete="new-password" value={hp} onChange={(e) => setHp(e.target.value)} className="hidden" aria-hidden="true" />
-              <div className="flex flex-col items-center gap-3 pt-1 sm:flex-row sm:justify-center">
+            ) : (
+              <form onSubmit={submit} noValidate className="space-y-3.5">
+                <p className="mb-5 font-heading text-lg font-bold text-brand-ink">Dine oplysninger</p>
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                  {field('name', 'Navn', User, 'text', 'name')}
+                  {field('phone', 'Telefonnummer', Phone, 'tel', 'tel')}
+                  {field('email', 'E-mail', Mail, 'email', 'email')}
+                  {field('company', 'Virksomhedsnavn eller CVR-nr.', Building2, 'text', 'organization')}
+                </div>
+                <textarea
+                  aria-label="Besked (valgfrit)"
+                  placeholder="Hvad kan vi hjælpe med? (valgfrit)"
+                  rows={4}
+                  value={f.message}
+                  onChange={set('message')}
+                  className={`${input} resize-y border-slate-200 pl-4`}
+                />
+                {/* Honeypot – hidden from people */}
+                <input type="text" name="talio_cb_x" tabIndex={-1} autoComplete="new-password" value={hp} onChange={(e) => setHp(e.target.value)} className="hidden" aria-hidden="true" />
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="inline-flex min-w-[200px] items-center justify-between gap-6 rounded-md bg-emerald-300 px-5 py-3.5 font-semibold text-brand-ink transition-colors hover:bg-emerald-400 disabled:opacity-70"
+                  className="group flex w-full items-center justify-center gap-3 rounded-lg bg-brand-ink px-6 py-4 font-semibold text-white transition-colors hover:bg-emerald-400 hover:text-brand-ink disabled:opacity-70"
                 >
-                  {status === 'sending' ? 'Sender …' : 'Send'}
-                  {status === 'sending' ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
+                  {status === 'sending' ? 'Sender …' : 'Ring mig op'}
+                  {status === 'sending' ? (
+                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Send className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  )}
                 </button>
-              </div>
-              {status === 'error' && (
-                <p className="text-center text-sm text-red-600">
-                  Noget gik galt. Prøv igen, eller ring på{' '}
-                  <a href={phoneHref} className="font-semibold underline">{contact.phone}</a>.
+                {status === 'error' && (
+                  <p className="text-center text-sm text-red-600">
+                    Noget gik galt. Prøv igen, eller ring på{' '}
+                    <a href={phoneHref} className="font-semibold underline">{contact.phone}</a>.
+                  </p>
+                )}
+                <p className="flex items-center justify-center gap-2 pt-1 text-center text-xs text-brand-copy">
+                  <ShieldCheck className="size-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                  Vi behandler dine oplysninger fortroligt og deler dem aldrig med tredjeparter.
                 </p>
-              )}
-            </div>
-            <p className="text-center text-xs leading-relaxed text-brand-copy lg:pt-3 lg:text-left">
-              Vi behandler dine oplysninger fortroligt og deler dem aldrig med tredjeparter.
-            </p>
-          </form>
-        )}
+              </form>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   )
