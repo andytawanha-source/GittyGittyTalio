@@ -132,3 +132,19 @@
     scroll-margin-top: 6rem;
   }
 }
+
+/* Glidende nøgletal (mobil) */
+@keyframes talio-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.talio-marquee {
+  animation: talio-marquee 30s linear infinite;
+}
+.talio-marquee:hover,
+.talio-marquee:active {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .talio-marquee { animation: none; }
+}
