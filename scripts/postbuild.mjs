@@ -15,6 +15,7 @@ const slugs = (file) =>
 
 const services = slugs('src/data/services.ts')
 const team = slugs('src/data/team.ts')
+const posts = slugs('src/data/blog.ts')
 
 const urls = [
   ['/', '1.0'],
@@ -22,6 +23,8 @@ const urls = [
   ...services.map((s) => [`/services/${s}`, s === 'bogholder-til-haandvaerkere' ? '0.9' : '0.8']),
   ['/om-os', '0.6'],
   ...team.map((s) => [`/team/${s}`, '0.5']),
+  ['/blog', '0.6'],
+  ...posts.map((s) => [`/blog/${s}`, '0.6']),
   ['/kontakt', '0.6'],
   ['/book-samtale', '0.6'],
   ['/privatlivspolitik', '0.2'],
